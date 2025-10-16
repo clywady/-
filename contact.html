@@ -1,0 +1,1904 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>联系我们 - 国际医疗健康促进中心</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="components.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        /* 全局性能优化 */
+        * {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            -webkit-transform: translateZ(0);
+            transform: translateZ(0);
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            position: relative;
+            min-height: 100vh;
+            background: #f8f9fa;
+        }
+        
+        /* 导航栏 - 医疗科技感设计 */
+        nav {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 60px;
+            height: 100vh;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            z-index: 1000;
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            border: none;
+            box-shadow: none;
+            overflow: hidden;
+            will-change: transform;
+            backface-visibility: hidden;
+        }
+        
+        nav::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(180deg, 
+                rgba(255, 255, 255, 0.05) 0%, 
+                rgba(255, 255, 255, 0.02) 50%, 
+                rgba(255, 255, 255, 0.04) 100%);
+            pointer-events: none;
+        }
+        
+        nav:hover {
+            width: 280px;
+            background: rgba(255, 255, 255, 0.05);
+            box-shadow: -2px 0 15px rgba(0, 123, 255, 0.08);
+        }
+        
+        .nav-container {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem 0;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .logo-container {
+            margin-bottom: 2.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+            color: #333333;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.8rem 1rem;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .logo img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid #007BFF;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 123, 255, 0.2);
+            object-fit: cover;
+        }
+        
+        .logo-text {
+            opacity: 0;
+            transform: translateX(-20px);
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            font-weight: 500;
+            color: #333333;
+        }
+        
+        nav:hover .logo-text {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        nav:hover .logo {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 15px rgba(0, 123, 255, 0.15);
+        }
+        
+        nav:hover .logo img {
+            border-color: #FFD700;
+            box-shadow: 0 3px 12px rgba(255, 215, 0, 0.3);
+            transform: scale(1.05);
+        }
+        
+        .nav-links {
+            display: flex;
+            flex-direction: column;
+            list-style: none;
+            gap: 0.5rem;
+            width: 100%;
+            padding: 0 1rem;
+        }
+        
+        .nav-links a {
+            color: #333333;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 1rem;
+            padding: 1rem 1.2rem;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 0.5rem;
+        }
+        
+        nav:hover .nav-links a {
+            justify-content: center;
+        }
+        
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, 
+                rgba(0, 123, 255, 0.1) 0%, 
+                rgba(0, 123, 255, 0.05) 100%);
+            opacity: 0;
+            transition: all 0.3s ease;
+            border-radius: 12px;
+        }
+        
+        
+        .nav-links a:hover::before {
+            opacity: 1;
+        }
+        
+        
+        .nav-links a:hover {
+            color: #333333;
+            transform: translate3d(5px, 0, 0);
+            box-shadow: 0 4px 15px rgba(0, 123, 255, 0.15);
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .nav-links a i {
+            font-size: 1.2rem;
+            width: 20px;
+            height: 20px;
+            text-align: center;
+            line-height: 20px;
+            transition: all 0.3s ease;
+            color: #007BFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .nav-links a:hover i {
+            transform: scale(1.1);
+            color: #FFD700;
+        }
+        
+        .nav-text {
+            opacity: 0;
+            transform: translateX(-15px);
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            font-weight: 500;
+            color: #333333;
+        }
+        
+        nav:hover .nav-text {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .nav-links a.active {
+            background: rgba(0, 123, 255, 0.1);
+            color: #333333;
+            border-color: rgba(0, 123, 255, 0.2);
+            box-shadow: 0 2px 10px rgba(0, 123, 255, 0.1);
+        }
+        
+        .nav-links a.active::before {
+            opacity: 1;
+        }
+        
+        
+        .nav-links a.active i {
+            color: #FFD700;
+        }
+        
+        /* 语言切换器 */
+        .language-switcher {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1001;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .lang-link {
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.9);
+            color: #0066cc;
+            text-decoration: none;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .lang-link:hover {
+            background: #0066cc;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 102, 204, 0.3);
+        }
+        
+        .lang-link.active {
+            background: #0066cc;
+            color: white;
+        }
+        
+        /* 页面头部 - 全屏背景展示 */
+        .page-header {
+            background: transparent;
+            color: white;
+            padding: 0;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('image/lxwm.jpg') center center / cover no-repeat;
+            z-index: -1;
+        }
+        
+        .page-header::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: -1;
+        }
+        
+        .page-header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 900;
+            text-shadow: 
+                0 0 4px rgba(255, 255, 255, 1),
+                0 0 8px rgba(255, 255, 255, 0.9),
+                0 0 12px rgba(255, 255, 255, 0.8),
+                0 0 16px rgba(255, 255, 255, 0.7),
+                0 0 20px rgba(255, 255, 255, 0.6),
+                0 4px 12px rgba(0, 0, 0, 0.8);
+            letter-spacing: 2px;
+            color: #ffffff;
+        }
+        
+        .page-header p {
+            font-size: 1.6rem;
+            color: #ffffff;
+            text-shadow: 
+                0 0 3px rgba(255, 255, 255, 1),
+                0 0 6px rgba(255, 255, 255, 0.9),
+                0 0 9px rgba(255, 255, 255, 0.8),
+                0 0 12px rgba(255, 255, 255, 0.7),
+                0 0 15px rgba(255, 255, 255, 0.6),
+                0 3px 8px rgba(0, 0, 0, 0.8);
+            font-weight: 600;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        /* 内容区域 */
+        .contact-section {
+            padding: 4rem 80px 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            position: relative;
+            z-index: 10;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+            margin-top: -50px;
+        }
+        
+        .section-title {
+            font-size: 2rem;
+            color: #1e4a8b;
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 3px;
+            background: #ffd700;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        /* 联系信息容器 */
+        .contact-container {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 4rem;
+            margin-top: 4rem;
+            max-width: 1400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        /* 联系信息 */
+        .contact-info {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border: 1px solid rgba(30, 74, 139, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .contact-info::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #1e4a8b, #ffd700, #1e4a8b);
+        }
+        
+        .contact-info h2 {
+            color: #1e4a8b;
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+        }
+        
+        .info-item {
+            margin-bottom: 2.5rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 15px;
+            border: 1px solid rgba(30, 74, 139, 0.05);
+            transition: all 0.3s ease;
+        }
+        
+        .info-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(30, 74, 139, 0.1);
+            background: rgba(255, 255, 255, 0.9);
+        }
+        
+        .info-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffd700;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            filter: drop-shadow(0 2px 4px rgba(255, 215, 0, 0.3));
+        }
+        
+        /* 联系方式中的社交媒体图标样式 */
+        .social-links-contact {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+            margin-top: 0.5rem;
+        }
+        
+        .social-link-contact {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #1e4a8b;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1.2rem;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border: 2px solid #e9ecef;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .social-link-contact:hover {
+            transform: translateY(-2px) scale(1.1);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .social-link-contact.wechat:hover {
+            background: linear-gradient(135deg, #1aad19, #2ed42e);
+            color: white;
+            border-color: #1aad19;
+        }
+        
+        .social-link-contact.instagram:hover {
+            background: linear-gradient(135deg, #E4405F, #fd5949);
+            color: white;
+            border-color: #E4405F;
+        }
+        
+        .social-link-contact.youtube:hover {
+            background: linear-gradient(135deg, #FF0000, #ff3333);
+            color: white;
+            border-color: #FF0000;
+        }
+        
+        
+        .info-content h3 {
+            color: #1e4a8b;
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+        }
+        
+        .info-content p {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .info-content a {
+            color: #1e4a8b;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .info-content a:hover {
+            color: #ffd700;
+            text-decoration: underline;
+        }
+        
+        
+        /* 关注我们区域 */
+        .qr-section {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            padding: 3rem;
+            margin-top: 0;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border: 1px solid rgba(30, 74, 139, 0.1);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .qr-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #1e4a8b, #ffd700, #1e4a8b);
+        }
+        
+        .qr-section h2 {
+            color: #1e4a8b;
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+        }
+        
+        .qr-container {
+            display: flex;
+            justify-content: center;
+            gap: 4rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .qr-item {
+            background: rgba(255, 255, 255, 0.8);
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: 0 8px 25px rgba(30, 74, 139, 0.1);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(30, 74, 139, 0.05);
+            min-width: 220px;
+        }
+        
+        .qr-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(30, 74, 139, 0.15);
+            background: rgba(255, 255, 255, 0.95);
+        }
+        
+        .qr-image {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 1.5rem;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .qr-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+        
+        .qr-image:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .qr-item h3 {
+            color: #1e4a8b;
+            margin-bottom: 0.5rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+        
+        .qr-item p {
+            color: #666;
+            font-size: 1.1rem;
+            line-height: 1.4;
+            margin-top: 0.5rem;
+        }
+        
+        /* 地图区域 */
+        .map-section {
+            margin-top: 4rem;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            border: 1px solid rgba(30, 74, 139, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .map-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #1e4a8b, #ffd700, #1e4a8b);
+        }
+        
+        .map-placeholder {
+            height: 400px;
+            background: linear-gradient(135deg, #e8f0fe, #f8f9fa);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 1.2rem;
+            border: 2px solid #e0e0e0;
+        }
+        
+        /* 营业时间 */
+        .business-hours {
+            background: linear-gradient(135deg, #1e4a8b, #2d5aa0);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-top: 3rem;
+            text-align: center;
+        }
+        
+        .business-hours h3 {
+            color: #ffd700;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+        
+        .hours-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .hours-item {
+            padding: 1rem;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+        }
+        
+        .hours-item strong {
+            color: #ffd700;
+        }
+        
+        /* 页脚 */
+        footer {
+            background: linear-gradient(135deg, #1e4a8b 0%, #2d5aa0 100%);
+            color: white;
+            padding: 4rem 2rem 1rem;
+            margin-top: 4rem;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .footer-main {
+            display: flex;
+            gap: 3rem;
+            margin-bottom: 3rem;
+            align-items: flex-start;
+        }
+        
+        .footer-left {
+            flex: 2;
+            display: grid;
+            grid-template-columns: repeat(5, minmax(160px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .footer-right {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            position: relative;
+        }
+        
+        .footer-right::before {
+            content: '';
+            position: absolute;
+            left: -1.5rem;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        .footer-section h3 {
+            color: #ffd700;
+            font-size: 1.1rem;
+            margin-bottom: 1.2rem;
+            font-weight: 700;
+            border-bottom: 2px solid rgba(255, 215, 0, 0.3);
+            padding-bottom: 0.4rem;
+            white-space: nowrap;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-section li {
+            margin-bottom: 0.6rem;
+        }
+        
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            display: inline-block;
+            padding: 0.2rem 0;
+            white-space: nowrap;
+        }
+        
+        .footer-section a:hover {
+            color: #ffd700;
+            transform: translateX(5px);
+            text-shadow: 0 0 8px rgba(255, 215, 0, 0.5);
+        }
+        
+        .footer-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 3rem;
+            padding: 2rem 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .company-info h3 {
+            color: #ffd700;
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+            font-weight: 700;
+        }
+        
+        .company-info p {
+            margin: 0.4rem 0;
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.5;
+            font-size: 0.9rem;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        
+        .social-link {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1.3rem;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .social-link:hover {
+            transform: translateY(-3px) scale(1.1);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        .social-link.wechat:hover {
+            background: #1aad19;
+            color: white;
+        }
+        
+        .social-link.instagram:hover {
+            background: #E4405F;
+            color: white;
+        }
+        
+        .social-link.youtube:hover {
+            background: #FF0000;
+            color: white;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .footer-bottom p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .footer-main {
+                flex-direction: column;
+                gap: 2rem;
+            }
+            
+            .footer-left {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.5rem;
+            }
+            
+            .footer-right {
+                align-items: center;
+                text-align: center;
+            }
+            
+            .footer-right::before {
+                display: none;
+            }
+            
+            .social-links {
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .footer-left {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            footer {
+                padding: 3rem 1rem 1rem;
+            }
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .contact-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+            
+            .qr-container {
+                gap: 2rem;
+            }
+        }
+        /* Modern Medical Design System */
+        :root {
+            --primary-blue: #0066cc;
+            --deep-blue: #004299;
+            --accent-teal: #00a8cc;
+            --soft-green: #28a745;
+            --warm-gold: #ffc107;
+            --pure-white: #ffffff;
+            --soft-gray: #f8f9fa;
+            --medium-gray: #6c757d;
+            --dark-text: #2c3e50;
+            --light-shadow: 0 2px 20px rgba(0,102,204,0.1);
+            --medium-shadow: 0 8px 30px rgba(0,102,204,0.15);
+            --strong-shadow: 0 15px 40px rgba(0,102,204,0.2);
+        }
+
+        body { 
+            background: var(--pure-white); 
+            color: var(--dark-text);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            line-height: 1.7;
+            position: relative;
+            min-height: 100vh;
+        }
+        nav { 
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0,102,204,0.1);
+            box-shadow: var(--light-shadow);
+        }
+        .nav-links a { 
+            color: var(--dark-text);
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+        .nav-links a:hover, .nav-links a.active { 
+            color: var(--primary-blue);
+            background: rgba(0,102,204,0.08);
+        }
+        .page-header { 
+            background: linear-gradient(135deg, 
+                rgba(0,102,204,0.05) 0%, 
+                rgba(0,168,204,0.08) 50%, 
+                rgba(40,167,69,0.05) 100%);
+            color: var(--dark-text);
+        }
+        
+        .page-header h1 {
+            color: var(--dark-text);
+        }
+        
+        .page-header p {
+            color: var(--dark-text);
+        }
+        h1, h2, h3, h4 { color: var(--dark-text); }
+        .contact-info, .qr-item, .map-section { 
+            background: var(--pure-white);
+            box-shadow: var(--light-shadow);
+        }
+        .business-hours { 
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-teal)); 
+        }
+        .business-hours h3, .hours-item strong { color: var(--warm-gold); }
+        .submit-btn { 
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-teal)); 
+            color: white; 
+        }
+        footer { background: var(--dark-text); }
+
+        /* Grid utilities */
+        .grid { display: grid; gap: 2rem; }
+        .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        @media (max-width: 992px) { .grid-3 { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 640px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+        
+        /* 移动端专门优化 */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            .hero {
+                padding: 2rem 1rem;
+                text-align: center;
+            }
+            
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            
+            .hero-content p {
+                font-size: 1.2rem;
+            }
+            
+            .contact-section {
+                padding: 2rem 1rem;
+            }
+            
+            
+            .contact-info {
+                padding: 1.5rem;
+            }
+            
+            .contact-info h3 {
+                font-size: 1.2rem;
+            }
+            
+            .contact-info p {
+                font-size: 1.1rem;
+            }
+            
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .qr-section {
+                padding: 1.5rem;
+            }
+            
+            .qr-container {
+                gap: 2rem;
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .qr-item {
+                padding: 1.5rem;
+                min-width: 180px;
+            }
+            
+            /* 导航栏移动端优化 */
+            nav {
+                width: 50px;
+            }
+            
+            .nav-links a {
+                padding: 8px;
+                font-size: 0.8rem;
+            }
+            
+            .nav-links a i {
+                font-size: 1rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero {
+                padding: 1.5rem 0.5rem;
+            }
+            
+            .hero-content h1 {
+                font-size: 1.8rem;
+            }
+            
+            .contact-section {
+                padding: 1.5rem 0.5rem;
+            }
+            
+            
+            .contact-info {
+                padding: 1rem;
+            }
+            
+            .contact-info h3 {
+                font-size: 1.1rem;
+            }
+            
+            .contact-info p {
+                font-size: 0.85rem;
+            }
+            
+            .social-links-contact {
+                gap: 0.8rem;
+            }
+            
+            .social-link-contact {
+                width: 35px;
+                height: 35px;
+                font-size: 1rem;
+            }
+            
+            .qr-section {
+                padding: 1rem;
+            }
+            
+            .qr-item {
+                padding: 1rem;
+                min-width: 160px;
+            }
+            
+            .qr-placeholder {
+                width: 100px;
+                height: 100px;
+                font-size: 0.9rem;
+            }
+        }
+
+        a:focus-visible, button:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(212,175,55,0.35), 0 0 0 6px rgba(11,42,74,0.35); border-radius: 6px; }
+        
+        /* Page transition effects */
+        body {
+            opacity: 0;
+            filter: blur(10px);
+            transition: opacity 0.6s ease, filter 0.6s ease;
+        }
+        
+        body.loaded {
+            opacity: 1;
+            filter: blur(0);
+        }
+        
+        /* 统一页面切换特效系统 - 完美流畅60fps */
+        .page-transition {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1e4a8b 0%, #2d5aa0 50%, #1e4a8b 100%);
+            z-index: 9999;
+            transform: translate3d(0, 0, 0) scale(1);
+            opacity: 1;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            pointer-events: none;
+            will-change: transform, opacity;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        
+        /* 切换动画状态 */
+        .page-transition.exit {
+            transform: translate3d(0, -100%, 0) scale(1.02);
+            opacity: 0;
+        }
+        
+        .page-transition.enter {
+            transform: translate3d(0, 100%, 0) scale(0.98);
+            opacity: 0;
+        }
+        
+        .page-transition.active {
+            transform: translate3d(0, 0, 0) scale(1);
+            opacity: 1;
+        }
+        
+        /* 页面内容动画 */
+        .page-content {
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            will-change: transform, opacity;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        
+        .page-content.fade-out {
+            opacity: 0;
+            transform: translate3d(0, -15px, 0) scale(0.98);
+        }
+        
+        .page-content.fade-in {
+            opacity: 1;
+            transform: translate3d(0, 0, 0) scale(1);
+        }
+        
+        /* 页面加载状态 */
+        body.page-loading {
+            opacity: 0;
+            transform: translate3d(0, 20px, 0);
+        }
+        
+        body.page-loaded {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+        }
+        
+        /* 地图加载动画 */
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .map-iframe-loaded {
+            animation: fadeIn 0.6s ease-out;
+        }
+        
+        .map-placeholder-hidden {
+            opacity: 0;
+            transform: scale(0.95);
+            pointer-events: none;
+        }
+        
+        /* 滚动动画系统 */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        .animate-on-scroll.animate-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .animate-on-scroll.animate-out {
+            opacity: 0;
+            transform: translateY(-30px);
+        }
+        
+        /* 延迟动画 */
+        .animate-delay-1 { transition-delay: 0.1s; }
+        .animate-delay-2 { transition-delay: 0.2s; }
+        .animate-delay-3 { transition-delay: 0.3s; }
+        .animate-delay-4 { transition-delay: 0.4s; }
+        
+        /* 可读性优化 */
+        .info-content p, .qr-item p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #444;
+            margin-bottom: 1rem;
+            font-weight: 400;
+            text-align: justify;
+            text-justify: inter-ideograph;
+        }
+        
+        .info-content h3, .qr-item h3 {
+            font-size: 1.4rem;
+            line-height: 1.4;
+            margin-bottom: 1rem;
+            color: #1e4a8b;
+            font-weight: 700;
+        }
+        
+        .section-title {
+            font-size: 2.2rem;
+            line-height: 1.3;
+            margin-bottom: 2.5rem;
+            font-weight: 800;
+        }
+        
+        /* 增强文本对比度 */
+        .contact-info, .qr-section, .map-section {
+            background: rgba(255, 255, 255, 0.98);
+            border: 1px solid rgba(30, 74, 139, 0.1);
+        }
+        
+        /* 优化移动端可读性 */
+        @media (max-width: 768px) {
+            .info-content p, .qr-item p {
+                font-size: 1rem;
+                line-height: 1.7;
+            }
+            
+            .info-content h3, .qr-item h3 {
+                font-size: 1.2rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body class="page-loading">
+    <div class="page-transition active"></div>
+    <div class="reading-progress"></div>
+    
+    <!-- 语言切换器 -->
+    <div class="language-switcher">
+        <a href="contact.html" class="lang-link active">中文</a>
+        <a href="ja/contact.html" class="lang-link">日本語</a>
+    </div>
+    
+    <!-- 导航栏 -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo-container">
+                <a href="home.html" class="logo">
+                    <img src="image/公司logo.png" alt="公司logo">
+                    <span class="logo-text">国际医疗健康促进中心</span>
+                </a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="home.html">
+                    <i class="fas fa-home"></i>
+                    <span class="nav-text">首页</span>
+                </a></li>
+                <li><a href="about.html">
+                    <i class="fas fa-info-circle"></i>
+                    <span class="nav-text">关于我们</span>
+                </a></li>
+                <li><a href="services.html">
+                    <i class="fas fa-heart-pulse"></i>
+                    <span class="nav-text">业务内容</span>
+                </a></li>
+                <li><a href="hospitals.html">
+                    <i class="fas fa-hospital"></i>
+                    <span class="nav-text">医院介绍</span>
+                </a></li>
+                <li><a href="contact.html" class="active">
+                    <i class="fas fa-phone"></i>
+                    <span class="nav-text">联系我们</span>
+                </a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 页面头部 -->
+    <div class="page-header reveal">
+        <h1>联系我们</h1>
+        <p>专业的医疗咨询团队随时为您服务</p>
+    </div>
+
+    <!-- 联系信息和表单 -->
+    <section class="contact-section animate-on-scroll" id="contactSection">
+        <div class="contact-container">
+            <!-- 联系信息 -->
+            <div class="contact-info animate-on-scroll animate-delay-1">
+                <h2 class="section-title animate-on-scroll animate-delay-2">联系方式</h2>
+                
+                <div class="info-item animate-on-scroll animate-delay-3">
+                    <div class="info-icon">📍</div>
+                    <div class="info-content">
+                        <h3>公司地址</h3>
+                        <p>日本东京都丰岛区东池袋3-1-1</p>
+                        <p>Sunshine60大厦45层</p>
+                        <p>邮编：170-6045</p>
+                    </div>
+                </div>
+                
+                <div class="info-item animate-on-scroll animate-delay-4">
+                    <div class="info-icon">📞</div>
+                    <div class="info-content">
+                        <h3>联系电话</h3>
+                        <p>+81-3-4335-4208</p>
+                    </div>
+                </div>
+                
+                <div class="info-item animate-on-scroll animate-delay-1">
+                    <div class="info-icon">✉️</div>
+                    <div class="info-content">
+                        <h3>电子邮箱</h3>
+                        <p><a href="mailto:mhpc@i-mhpc.com">mhpc@i-mhpc.com</a></p>
+                    </div>
+                </div>
+                
+                <div class="info-item animate-on-scroll animate-delay-2">
+                    <div class="info-icon">🕐</div>
+                    <div class="info-content">
+                        <h3>工作时间</h3>
+                        <p>周一至周五：9:00 - 18:00（日本时间）</p>
+                        <p>周日及日本法定节假日休息</p>
+                    </div>
+                </div>
+                
+                <div class="info-item animate-on-scroll animate-delay-3">
+                    <div class="info-icon">📱</div>
+                    <div class="info-content">
+                        <h3>新媒体</h3>
+                        <div class="social-links-contact">
+                            <a href="javascript:void(0)" class="social-link-contact wechat" title="微信" onclick="showQRCode(event)">
+                                <i class="fab fa-weixin"></i>
+                            </a>
+                            <a href="https://www.instagram.com/mhpc5634?igsh=MWszandqYjB4NGZ3dQ%3D%3D&utm_source=qr" class="social-link-contact instagram" title="Instagram" target="_blank">
+                                <i class="fab fa-instagram"></i>
+                            </a>
+                            <a href="https://youtube.com/@mhpc_cn?si=i9bGFP2aTxZ-H5f_" class="social-link-contact youtube" title="YouTube" target="_blank">
+                                <i class="fab fa-youtube"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 关注我们 -->
+        <div class="qr-section animate-on-scroll animate-delay-4">
+            <h2 class="section-title animate-on-scroll animate-delay-1">关注我们</h2>
+            <div class="qr-container">
+                <div class="qr-item animate-on-scroll animate-delay-2">
+                        <div class="qr-image">
+                            <img src="image/客服号二维码.jpg" alt="客服号二维码">
+                    </div>
+                    <h3>企业微信号</h3>
+                </div>
+                <div class="qr-item animate-on-scroll animate-delay-3">
+                        <div class="qr-image">
+                            <img src="image/公众号二维码.png" alt="公众号二维码">
+                    </div>
+                    <h3>微信公众号</h3>
+                </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 地图 -->
+        <div class="map-section animate-on-scroll animate-delay-1">
+            <h2 class="section-title animate-on-scroll animate-delay-2">公司位置</h2>
+            <div class="map-container" style="width: 100%; height: 400px; border-radius: 15px; overflow: hidden; box-shadow: 0 8px 30px rgba(0,0,0,0.1); position: relative;">
+                <!-- 地图加载占位符 -->
+                <div id="map-placeholder" class="map-placeholder" style="
+                    width: 100%; 
+                    height: 100%; 
+                    background: linear-gradient(135deg, #e8f0fe, #f8f9fa);
+                    display: flex;
+                    flex-direction: column;
+                    align-items: center;
+                    justify-content: center;
+                    color: #666;
+                    font-size: 1.1rem;
+                    border-radius: 15px;
+                    transition: all 0.3s ease;
+                ">
+                    <div style="
+                        width: 60px; 
+                        height: 60px; 
+                        border: 3px solid #e0e0e0;
+                        border-top: 3px solid #1e4a8b;
+                        border-radius: 50%;
+                        animation: spin 1s linear infinite;
+                        margin-bottom: 1rem;
+                    "></div>
+                    <p style="margin: 0; font-weight: 500;">正在加载地图...</p>
+                    <button id="load-map-btn" style="
+                        margin-top: 1rem;
+                        padding: 0.8rem 1.5rem;
+                        background: linear-gradient(135deg, #1e4a8b, #2d5aa0);
+                        color: white;
+                        border: none;
+                        border-radius: 8px;
+                        font-size: 0.9rem;
+                        font-weight: 600;
+                        cursor: pointer;
+                        transition: all 0.3s ease;
+                        box-shadow: 0 4px 15px rgba(30, 74, 139, 0.3);
+                    " onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 20px rgba(30, 74, 139, 0.4)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 15px rgba(30, 74, 139, 0.3)'">
+                        点击加载地图
+                    </button>
+                </div>
+                
+                <!-- 实际的地图iframe - 初始隐藏 -->
+                <iframe 
+                    id="map-iframe"
+                    width="100%" 
+                    height="400" 
+                    style="border:0; display: none; border-radius: 15px;" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+            <div style="margin-top: 2rem; padding: 1.5rem; background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); border-radius: 15px; border-left: 4px solid #1e4a8b;">
+                <h4 style="color: #1e4a8b; margin-bottom: 1rem; font-size: 1.2rem; font-weight: 700;"><span style="filter: hue-rotate(45deg) saturate(2) brightness(1.2) drop-shadow(0 2px 4px rgba(255, 215, 0, 0.3));">🚇</span> 交通指引</h4>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem;">
+                    <div>
+                        <h5 style="color: #2d5aa0; margin-bottom: 0.8rem; font-size: 1rem; font-weight: 600;"><span style="filter: hue-rotate(45deg) saturate(2) brightness(1.2) drop-shadow(0 2px 4px rgba(255, 215, 0, 0.3));">🚇</span> 地铁线路</h5>
+                        <p style="margin: 0.5rem 0; color: #495057; line-height: 1.6;">
+                            <strong>东京地铁有乐町线</strong> → 东池袋站 → 步行3分钟<br>
+                            <strong>JR山手线</strong> → 池袋站东口 → 步行10分钟<br>
+                            <strong>东京地铁丸之内线</strong> → 池袋站东口 → 步行8分钟<br>
+                            <strong>西武池袋线</strong> → 池袋站东口 → 步行12分钟
+                        </p>
+                    </div>
+                    <div>
+                        <h5 style="color: #2d5aa0; margin-bottom: 0.8rem; font-size: 1rem; font-weight: 600;"><span style="filter: hue-rotate(45deg) saturate(2) brightness(1.2) drop-shadow(0 2px 4px rgba(255, 215, 0, 0.3));">🚗</span> 自驾停车</h5>
+                        <p style="margin: 0.5rem 0; color: #495057; line-height: 1.6;">
+                            <strong>Sunshine60大厦停车场</strong><br>
+                            地下1-3层设有停车场<br>
+                            营业时间：24小时开放<br>
+                            收费标准：30分钟/300日元起
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-main">
+                <div class="footer-left">
+                    <div class="footer-section">
+                        <h3>首页</h3>
+                        <ul>
+                            <li><a href="home.html">返回首页</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-section">
+                        <h3>关于我们</h3>
+                        <ul>
+                            <li><a href="about.html#company-intro">企业介绍</a></li>
+                            <li><a href="about.html#team">服务团队</a></li>
+                            <li><a href="about.html#treatment-advantages">赴日治疗优势</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-section">
+                        <h3>业务内容</h3>
+                        <ul>
+                            <li><a href="physical-exam.html">精密体检·癌症筛查</a></li>
+                            <li><a href="remote-consultation.html">难病治疗·远程问诊</a></li>
+                            <li><a href="regenerative-medicine.html">再生治疗·免疫治疗</a></li>
+                            <li><a href="beauty-anti-aging.html">美容整形·保健抗衰</a></li>
+                            <li><a href="international-business.html">国际化事务</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-section">
+                        <h3>医院介绍</h3>
+                        <ul>
+                            <li><a href="hospitals.html#checkup">精密体检医院</a></li>
+                            <li><a href="hospitals.html#treatment">难病治疗医院</a></li>
+                            <li><a href="hospitals.html#regeneration">再生医疗医院</a></li>
+                            <li><a href="hospitals.html#beauty">抗衰美容医院</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-section">
+                        <h3>联系我们</h3>
+                        <ul>
+                            <li><a href="contact.html">联系方式</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="footer-right">
+                    <div class="company-info">
+                        <h3>国际医疗健康促进中心</h3>
+                        <p>日本外务省认证医疗调度机构登录号：B-190</p>
+                        <p>地址：东京都丰岛区东池袋3-1-1 Sunshine60大厦45层</p>
+                        <p>邮箱：mhpc@i-mhpc.com</p>
+                        <p>电话：+81-3-4335-4208</p>
+                    </div>
+                    <div class="social-links">
+                        <a href="javascript:void(0)" class="social-link wechat" title="微信" onclick="showQRCode(event)">
+                            <i class="fab fa-weixin"></i>
+                        </a>
+                        <a href="https://www.instagram.com/mhpc5634?igsh=MWszandqYjB4NGZ3dQ%3D%3D&utm_source=qr" class="social-link instagram" title="Instagram" target="_blank">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://youtube.com/@mhpc_cn?si=i9bGFP2aTxZ-H5f_" class="social-link youtube" title="YouTube" target="_blank">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 国际医疗健康促进中心 版权所有</p>
+            </div>
+        </div>
+    </footer>
+    <script src="app.js"></script>
+    <script>
+        // 导航栏实时跟随页面滚动功能
+        document.addEventListener('DOMContentLoaded', function() {
+            const nav = document.querySelector('nav');
+            if (!nav) return;
+            
+            // 使用节流函数优化性能
+            let ticking = false;
+            
+            function updateNavPosition() {
+                const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+                nav.style.transform = `translateY(${scrollTop}px)`;
+                ticking = false;
+            }
+            
+            // 监听页面滚动 - 实时跟随
+            window.addEventListener('scroll', function() {
+                if (!ticking) {
+                    requestAnimationFrame(updateNavPosition);
+                    ticking = true;
+                }
+            });
+            
+            // 页面加载时初始化
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            nav.style.transform = `translateY(${scrollTop}px)`;
+        });
+        
+        // 统一页面切换特效系统
+        class PageTransition {
+            constructor() {
+                this.transition = document.querySelector('.page-transition');
+                this.body = document.body;
+                this.isTransitioning = false;
+                this.init();
+            }
+            
+            init() {
+                // 页面加载完成
+                window.addEventListener('load', () => {
+                    this.pageLoaded();
+                });
+                
+                // 拦截所有页面跳转
+                this.interceptNavigation();
+            }
+            
+            pageLoaded() {
+                // 页面加载动画
+                requestAnimationFrame(() => {
+                    this.body.classList.remove('page-loading');
+                    this.body.classList.add('page-loaded');
+                    
+                    // 隐藏过渡层
+                    setTimeout(() => {
+                        this.transition.classList.remove('active');
+                        this.transition.classList.add('exit');
+                    }, 100);
+                });
+            }
+            
+            interceptNavigation() {
+                // 拦截所有链接点击
+                document.addEventListener('click', (e) => {
+                    const link = e.target.closest('a[href$=".html"]');
+                    if (link && !link.target && !e.ctrlKey && !e.metaKey) {
+                        e.preventDefault();
+                        this.navigateTo(link.href);
+                    }
+                });
+            }
+            
+            navigateTo(url) {
+                if (this.isTransitioning) return;
+                this.isTransitioning = true;
+                
+                // 显示过渡层
+                this.transition.classList.remove('exit');
+                this.transition.classList.add('enter');
+                
+                // 页面内容淡出
+                const pageContent = document.querySelector('.page-content') || this.body;
+                pageContent.classList.add('fade-out');
+                
+                // 如果地图正在加载，立即停止加载以避免阻塞
+                if (mapIframe && mapIframe.src && !mapLoaded) {
+                    mapIframe.src = '';
+                    mapLoaded = false;
+                }
+                
+                // 延迟跳转
+                setTimeout(() => {
+                    window.location.href = url;
+                }, 200);
+            }
+        }
+        
+        // 滚动动画系统
+        class ScrollAnimation {
+            constructor() {
+                this.animatedElements = document.querySelectorAll('.animate-on-scroll');
+                this.init();
+            }
+            
+            init() {
+                // 创建Intersection Observer
+                this.observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            // 元素进入视口时添加动画
+                            entry.target.classList.add('animate-in');
+                            entry.target.classList.remove('animate-out');
+                        } else {
+                            // 元素离开视口时添加淡出动画
+                            entry.target.classList.add('animate-out');
+                            entry.target.classList.remove('animate-in');
+                        }
+                    });
+                }, {
+                    threshold: 0.1, // 当元素10%可见时触发
+                    rootMargin: '0px 0px -50px 0px' // 提前50px触发动画
+                });
+                
+                // 观察所有需要动画的元素
+                this.animatedElements.forEach(element => {
+                    this.observer.observe(element);
+                });
+            }
+        }
+        
+        // 初始化滚动动画系统
+        new ScrollAnimation();
+        
+        // 初始化页面切换系统
+        new PageTransition();
+        
+        // 微信二维码弹窗功能
+        function showQRCode(event) {
+            event.preventDefault();
+            document.getElementById('qrModal').style.display = 'block';
+            // 滚动到页面最上方
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+        
+        function closeQRCode() {
+            document.getElementById('qrModal').style.display = 'none';
+        }
+        
+        // 点击ESC键关闭弹窗
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeQRCode();
+            }
+        });
+        
+        // 地图延迟加载功能
+        let mapLoaded = false;
+        const mapPlaceholder = document.getElementById('map-placeholder');
+        const mapIframe = document.getElementById('map-iframe');
+        const loadMapBtn = document.getElementById('load-map-btn');
+        
+        function loadMap() {
+            if (mapLoaded) return;
+            
+            // 显示加载状态
+            loadMapBtn.style.display = 'none';
+            mapPlaceholder.querySelector('p').textContent = '正在加载地图...';
+            
+            // 设置超时机制（10秒）
+            const loadTimeout = setTimeout(() => {
+                if (!mapLoaded) {
+                    mapIframe.onerror();
+                }
+            }, 10000);
+            
+            // 设置地图源
+            mapIframe.src = "https://maps.google.com/maps?width=100%25&amp;height=400&amp;hl=zh&amp;q=东京都丰岛区东池袋3-1-1%20Sunshine60大厦45层+(国际医疗健康促进中心)&amp;t=&amp;z=16&amp;ie=UTF8&amp;iwloc=B&amp;output=embed";
+            
+            // 监听iframe加载完成
+            mapIframe.onload = function() {
+                clearTimeout(loadTimeout); // 清除超时
+                setTimeout(() => {
+                    // 隐藏占位符
+                    mapPlaceholder.classList.add('map-placeholder-hidden');
+                    
+                    // 显示地图
+                    mapIframe.style.display = 'block';
+                    mapIframe.classList.add('map-iframe-loaded');
+                    
+                    mapLoaded = true;
+                }, 500); // 延迟500ms确保加载完成
+            };
+            
+            // 处理加载失败
+            mapIframe.onerror = function() {
+                mapPlaceholder.innerHTML = `
+                    <div style="text-align: center;">
+                        <div style="
+                            width: 60px; 
+                            height: 60px; 
+                            background: #ff6b6b;
+                            border-radius: 50%;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            margin: 0 auto 1rem;
+                            color: white;
+                            font-size: 1.5rem;
+                        ">⚠️</div>
+                        <p style="margin: 0 0 1rem 0; font-weight: 500; color: #666;">地图加载失败</p>
+                        <p style="margin: 0 0 1.5rem 0; font-size: 0.9rem; color: #999;">请检查网络连接或稍后重试</p>
+                        <button onclick="loadMap()" style="
+                            padding: 0.8rem 1.5rem;
+                            background: linear-gradient(135deg, #ff6b6b, #ee5a52);
+                            color: white;
+                            border: none;
+                            border-radius: 8px;
+                            font-size: 0.9rem;
+                            font-weight: 600;
+                            cursor: pointer;
+                            transition: all 0.3s ease;
+                            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+                        " onmouseover="this.style.transform='translateY(-2px)'; this.style.boxShadow='0 6px 20px rgba(255, 107, 107, 0.4)'" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 15px rgba(255, 107, 107, 0.3)'">
+                            重新加载地图
+                        </button>
+                        <div style="margin-top: 1rem; padding: 1rem; background: rgba(255, 107, 107, 0.1); border-radius: 8px; border-left: 3px solid #ff6b6b;">
+                            <p style="margin: 0; font-size: 0.85rem; color: #666;">
+                                <strong>地址：</strong>东京都丰岛区东池袋3-1-1 Sunshine60大厦45层<br>
+                                <strong>电话：</strong>+81-3-4335-4208
+                            </p>
+                        </div>
+                    </div>
+                `;
+            };
+        }
+        
+        // 绑定点击事件
+        if (loadMapBtn) {
+            loadMapBtn.addEventListener('click', loadMap);
+        }
+        
+        // 当用户滚动到地图区域时自动加载（可选）
+        const mapSection = document.querySelector('.map-section');
+        if (mapSection) {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting && !mapLoaded) {
+                        // 延迟2秒后自动加载，给用户时间看到占位符
+                        setTimeout(loadMap, 2000);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.3 });
+            
+            observer.observe(mapSection);
+        }
+    </script>
+    
+    <!-- 微信二维码弹窗 -->
+    <div id="qrModal" class="qr-modal" onclick="closeQRCode()">
+        <div class="qr-modal-content" onclick="event.stopPropagation()">
+            <span class="qr-close" onclick="closeQRCode()">&times;</span>
+            <h3>关注我们的微信公众号</h3>
+            <img src="image/公众号二维码.png" alt="微信公众号二维码" class="qr-image">
+            <p>扫描二维码关注我们</p>
+        </div>
+    </div>
+    
+    <style>
+        .qr-modal {
+            display: none;
+            position: fixed;
+            z-index: 99999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+        
+        .qr-modal.show {
+            display: block !important;
+        }
+        
+        .qr-modal-content {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            max-width: 350px;
+            width: 85%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            z-index: 100000;
+        }
+        
+        .qr-close {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            color: #999;
+            transition: color 0.3s ease;
+        }
+        
+        .qr-close:hover {
+            color: #333;
+        }
+        
+        .qr-modal-content h3 {
+            color: #1e4a8b;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .qr-image {
+            max-width: 250px;
+            width: 100%;
+            height: auto;
+            margin: 1rem 0;
+            border-radius: 10px;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .qr-modal-content p {
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+        }
+    </style>
+</body>
+</html>

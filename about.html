@@ -1,0 +1,1843 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>关于我们 - 国际医疗健康促进中心</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="components.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        /* 全局性能优化 */
+        * {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            -webkit-transform: translateZ(0);
+            transform: translateZ(0);
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            position: relative;
+            min-height: 100vh;
+            background: #f8f9fa;
+        }
+        
+        /* 导航栏 */
+        nav {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 60px;
+            height: 100vh;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            z-index: 1000;
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            border: none;
+            box-shadow: none;
+            overflow: hidden;
+            will-change: transform;
+            backface-visibility: hidden;
+        }
+        
+        nav::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(180deg, 
+                rgba(255, 255, 255, 0.05) 0%, 
+                rgba(255, 255, 255, 0.02) 50%, 
+                rgba(255, 255, 255, 0.04) 100%);
+            pointer-events: none;
+        }
+        
+        nav:hover {
+            width: 280px;
+            background: rgba(255, 255, 255, 0.05);
+            box-shadow: -2px 0 15px rgba(0, 123, 255, 0.08);
+        }
+        
+        .nav-container {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem 0;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .logo-container {
+            margin-bottom: 2.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+            color: #333333;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.8rem 1rem;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .logo img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid #007BFF;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 123, 255, 0.2);
+            object-fit: cover;
+        }
+        
+        .logo-text {
+            opacity: 0;
+            transform: translateX(-20px);
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            font-weight: 500;
+            color: #333333;
+        }
+        
+        nav:hover .logo-text {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        nav:hover .logo {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 15px rgba(0, 123, 255, 0.15);
+        }
+        
+        nav:hover .logo img {
+            border-color: #FFD700;
+            box-shadow: 0 3px 12px rgba(255, 215, 0, 0.3);
+            transform: scale(1.05);
+        }
+        
+        .nav-links {
+            display: flex;
+            flex-direction: column;
+            list-style: none;
+            gap: 0.5rem;
+            width: 100%;
+            padding: 0 1rem;
+        }
+        
+        .nav-links a {
+            color: #333333;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 1rem;
+            padding: 1rem 1.2rem;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 0.5rem;
+        }
+        
+        nav:hover .nav-links a {
+            justify-content: center;
+        }
+        
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, 
+                rgba(0, 123, 255, 0.1) 0%, 
+                rgba(0, 123, 255, 0.05) 100%);
+            opacity: 0;
+            transition: all 0.3s ease;
+            border-radius: 12px;
+        }
+        
+        
+        .nav-links a:hover::before {
+            opacity: 1;
+        }
+        
+        
+        .nav-links a:hover {
+            color: #333333;
+            transform: translate3d(5px, 0, 0);
+            box-shadow: 0 4px 15px rgba(0, 123, 255, 0.15);
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .nav-links a i {
+            font-size: 1.2rem;
+            width: 20px;
+            height: 20px;
+            text-align: center;
+            line-height: 20px;
+            transition: all 0.3s ease;
+            color: #007BFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .nav-links a:hover i {
+            transform: scale(1.1);
+            color: #FFD700;
+        }
+        
+        .nav-text {
+            opacity: 0;
+            transform: translateX(-15px);
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            font-weight: 500;
+            color: #333333;
+        }
+        
+        nav:hover .nav-text {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .nav-links a.active {
+            background: rgba(0, 123, 255, 0.1);
+            color: #333333;
+            border-color: rgba(0, 123, 255, 0.2);
+            box-shadow: 0 2px 10px rgba(0, 123, 255, 0.1);
+        }
+        
+        .nav-links a.active::before {
+            opacity: 1;
+        }
+        
+        
+        .nav-links a.active i {
+            color: #FFD700;
+        }
+        
+        /* 语言切换器 */
+        .language-switcher {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1001;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .lang-link {
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.9);
+            color: #0066cc;
+            text-decoration: none;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .lang-link:hover {
+            background: #0066cc;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 102, 204, 0.3);
+        }
+        
+        .lang-link.active {
+            background: #0066cc;
+            color: white;
+        }
+        
+        /* 页面头部 - 全屏背景展示 */
+        .page-header {
+            background: transparent;
+            color: white;
+            padding: 0;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('image/gywm.jpg') center center / cover no-repeat;
+            z-index: -1;
+        }
+        
+        .page-header::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: -1;
+        }
+        
+        .page-header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 900;
+            text-shadow: 
+                0 0 4px rgba(255, 255, 255, 1),
+                0 0 8px rgba(255, 255, 255, 0.9),
+                0 0 12px rgba(255, 255, 255, 0.8),
+                0 0 16px rgba(255, 255, 255, 0.7),
+                0 0 20px rgba(255, 255, 255, 0.6),
+                0 4px 12px rgba(0, 0, 0, 0.8);
+            letter-spacing: 2px;
+            color: #ffffff;
+        }
+        
+        .page-header p {
+            font-size: 1.6rem;
+            color: #ffffff;
+            text-shadow: 
+                0 0 3px rgba(255, 255, 255, 1),
+                0 0 6px rgba(255, 255, 255, 0.9),
+                0 0 9px rgba(255, 255, 255, 0.8),
+                0 0 12px rgba(255, 255, 255, 0.7),
+                0 0 15px rgba(255, 255, 255, 0.6),
+                0 3px 8px rgba(0, 0, 0, 0.8);
+            font-weight: 600;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        /* 内容区域 */
+        .content-section {
+            padding: 4rem 80px 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            position: relative;
+            z-index: 10;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+            margin-top: -50px;
+        }
+        
+        .section-title {
+            font-size: 2rem;
+            color: #1e4a8b;
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 3px;
+            background: #ffd700;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        /* 公司介绍 */
+        .company-intro {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 4rem 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .intro-content {
+            display: grid;
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .intro-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: var(--light-shadow);
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--primary-blue);
+        }
+        
+        .intro-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--strong-shadow);
+        }
+        
+        .intro-header h3 {
+            color: var(--dark-text);
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .intro-header h3 i {
+            color: var(--primary-blue);
+        }
+        
+        .english {
+            font-size: 0.9rem;
+            color: var(--medium-gray);
+            font-weight: normal;
+            margin-left: 0.5rem;
+        }
+        
+        .intro-card p {
+            line-height: 1.8;
+            color: var(--medium-gray);
+            margin: 0;
+        }
+        
+        /* 企业理念 */
+        .philosophy {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 4rem 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .philosophy-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+        
+        .philosophy-item {
+            text-align: center;
+            padding: 2rem;
+            border-radius: 10px;
+            background: linear-gradient(135deg, #f8f9fa, white);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: transform 0.3s;
+        }
+        
+        .philosophy-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+        }
+        
+        .philosophy-item h3 {
+            color: #1e4a8b;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .philosophy-item .icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        /* 服务团队 */
+        .team {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 4rem 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .team-intro {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .team-intro p {
+            font-size: 1.4rem;
+            color: var(--medium-gray);
+            line-height: 1.8;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .team-services {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .service-card {
+            background: white;
+            border-radius: 15px;
+            box-shadow: var(--light-shadow);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0,102,204,0.08);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--strong-shadow);
+        }
+        
+        .service-image {
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .service-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+        
+        .service-card:hover .service-image img {
+            transform: scale(1.05);
+        }
+        
+        .service-content {
+            padding: 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .service-content h3 {
+            color: var(--dark-text);
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+            text-align: center;
+        }
+        
+        .service-content p {
+            color: var(--medium-gray);
+            line-height: 1.7;
+            margin: 0;
+            text-align: center;
+            flex: 1;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .page-header p {
+                font-size: 1.2rem;
+            }
+            
+            .content-section {
+                padding: 2rem 1rem;
+                margin-top: -30px;
+            }
+            
+            body {
+                padding: 10px;
+            }
+            
+            .hero {
+                padding: 2rem 1rem;
+                text-align: center;
+            }
+            
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            
+            .hero-content p {
+                font-size: 1.2rem;
+            }
+            
+            .team-services {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+                padding: 2rem 1rem;
+            }
+            
+            .service-image {
+                height: 180px;
+            }
+            
+            .treatment-advantages {
+                padding: 2rem 1rem;
+            }
+            
+            .treatment-advantages .section-header h2 {
+                font-size: 1.8rem;
+            }
+            
+            .treatment-advantages .section-header p {
+                font-size: 1.2rem;
+            }
+            
+            .advantages-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            .advantage-card {
+                padding: 1.5rem;
+            }
+            
+            .advantage-icon {
+                width: 60px;
+                height: 60px;
+            }
+            
+            .advantage-icon i {
+                font-size: 1.5rem;
+            }
+            
+            .advantage-content h3 {
+            font-size: 1.1rem;
+            }
+            
+            .advantage-content p {
+                font-size: 1.1rem;
+            }
+            
+            /* 导航栏移动端优化 */
+            nav {
+                width: 50px;
+            }
+            
+            .nav-links a {
+                padding: 8px;
+                font-size: 0.8rem;
+            }
+            
+            .nav-links a i {
+                font-size: 1rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero {
+                padding: 1.5rem 0.5rem;
+            }
+            
+            .hero-content h1 {
+                font-size: 1.8rem;
+            }
+            
+            .hero-content p {
+                font-size: 1.1rem;
+            }
+            
+            .team-services {
+                padding: 1.5rem 0.5rem;
+            }
+            
+            .treatment-advantages {
+                padding: 1.5rem 0.5rem;
+            }
+            
+            .treatment-advantages .section-header h2 {
+                font-size: 1.5rem;
+            }
+            
+            .advantage-card {
+                padding: 1rem;
+            }
+            
+            .advantage-content h3 {
+                font-size: 1rem;
+            }
+            
+            .advantage-content p {
+                font-size: 1rem;
+            }
+        }
+        
+        
+        /* 赴日治疗优势 */
+        .treatment-advantages {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 4rem 2rem;
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            margin: 2rem auto;
+            max-width: 1200px;
+            backdrop-filter: blur(8px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        
+        
+        
+        .treatment-advantages .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .treatment-advantages .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .treatment-advantages .section-header h2 {
+            color: var(--primary-blue);
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            position: relative;
+        }
+        
+        .treatment-advantages .section-header h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-blue), var(--gold));
+            border-radius: 2px;
+        }
+        
+        .treatment-advantages .section-header p {
+            color: var(--dark-gray);
+            font-size: 1.1rem;
+            font-weight: 500;
+            margin-top: 1.5rem;
+        }
+        
+        .advantages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .advantage-card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: 
+                0 10px 30px rgba(0, 0, 0, 0.1),
+                0 1px 8px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .advantage-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-blue), var(--gold));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+        
+        .advantage-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .advantage-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 
+                0 20px 40px rgba(0, 0, 0, 0.15),
+                0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .advantage-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-teal));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .advantage-icon::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), transparent);
+            border-radius: 20px;
+        }
+        
+        .advantage-icon i {
+            font-size: 2rem;
+            color: white;
+            z-index: 2;
+            position: relative;
+        }
+        
+        .advantage-content h3 {
+            color: var(--primary-blue);
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            line-height: 1.4;
+        }
+        
+        .advantage-content p {
+            color: var(--dark-gray);
+            font-size: 1.2rem;
+            line-height: 1.7;
+            font-weight: 500;
+            margin: 0;
+        }
+        
+        /* 页脚 */
+        footer {
+            background: linear-gradient(135deg, #1e4a8b 0%, #2d5aa0 100%);
+            color: white;
+            padding: 4rem 2rem 1rem;
+            margin-top: 4rem;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .footer-main {
+            display: flex;
+            gap: 3rem;
+            margin-bottom: 3rem;
+            align-items: flex-start;
+        }
+        
+        .footer-left {
+            flex: 2;
+            display: grid;
+            grid-template-columns: repeat(5, minmax(160px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .footer-right {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            position: relative;
+        }
+        
+        .footer-right::before {
+            content: '';
+            position: absolute;
+            left: -1.5rem;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        .footer-section h3 {
+            color: #ffd700;
+            font-size: 1.1rem;
+            margin-bottom: 1.2rem;
+            font-weight: 700;
+            border-bottom: 2px solid rgba(255, 215, 0, 0.3);
+            padding-bottom: 0.4rem;
+            white-space: nowrap;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-section li {
+            margin-bottom: 0.6rem;
+        }
+        
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            display: inline-block;
+            padding: 0.2rem 0;
+            white-space: nowrap;
+        }
+        
+        .footer-section a:hover {
+            color: #ffd700;
+            transform: translateX(5px);
+            text-shadow: 0 0 8px rgba(255, 215, 0, 0.5);
+        }
+        
+        .footer-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 3rem;
+            padding: 2rem 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .company-info h3 {
+            color: #ffd700;
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+            font-weight: 700;
+        }
+        
+        .company-info p {
+            margin: 0.4rem 0;
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.5;
+            font-size: 0.9rem;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        
+        .social-link {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1.3rem;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .social-link:hover {
+            transform: translateY(-3px) scale(1.1);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        .social-link.wechat:hover {
+            background: #1aad19;
+            color: white;
+        }
+        
+        .social-link.instagram:hover {
+            background: #E4405F;
+            color: white;
+        }
+        
+        .social-link.youtube:hover {
+            background: #FF0000;
+            color: white;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .footer-bottom p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .footer-main {
+                flex-direction: column;
+                gap: 2rem;
+            }
+            
+            .footer-left {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.5rem;
+            }
+            
+            .footer-right {
+                align-items: center;
+                text-align: center;
+            }
+            
+            .footer-right::before {
+                display: none;
+            }
+            
+            .social-links {
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .footer-left {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            footer {
+                padding: 3rem 1rem 1rem;
+            }
+        }
+        /* Modern Medical Design System */
+        :root {
+            --primary-blue: #0066cc;
+            --deep-blue: #004299;
+            --accent-teal: #00a8cc;
+            --soft-green: #28a745;
+            --warm-gold: #ffc107;
+            --pure-white: #ffffff;
+            --soft-gray: #f8f9fa;
+            --medium-gray: #6c757d;
+            --dark-text: #2c3e50;
+            --light-shadow: 0 2px 20px rgba(0,102,204,0.1);
+            --medium-shadow: 0 8px 30px rgba(0,102,204,0.15);
+            --strong-shadow: 0 15px 40px rgba(0,102,204,0.2);
+        }
+
+        body { 
+            background: var(--pure-white); 
+            color: var(--dark-text);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            line-height: 1.7;
+            position: relative;
+            min-height: 100vh;
+        }
+        nav { 
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0,102,204,0.1);
+            box-shadow: var(--light-shadow);
+        }
+        .nav-links a { 
+            color: var(--dark-text);
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+        .nav-links a:hover, .nav-links a.active { 
+            color: var(--primary-blue);
+            background: rgba(0,102,204,0.08);
+        }
+        .page-header { 
+            background: linear-gradient(135deg, 
+                rgba(0,102,204,0.05) 0%, 
+                rgba(0,168,204,0.08) 50%, 
+                rgba(40,167,69,0.05) 100%);
+            color: var(--dark-text);
+        }
+        
+        .page-header h1 {
+            color: var(--dark-text);
+        }
+        
+        .page-header p {
+            color: var(--dark-text);
+        }
+        h1, h2, h3, h4 { color: var(--dark-text); }
+        .stat-number { color: var(--primary-blue); }
+        .cert-item:hover { 
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-teal)); 
+            color: #fff; 
+        }
+        .view-more, .cta-button, .submit-btn { 
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-teal)); 
+            color: white; 
+        }
+        footer { background: var(--dark-text); }
+
+        /* Grid utilities */
+        .grid { display: grid; gap: 2rem; }
+        .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        @media (max-width: 992px) { .grid-3 { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 640px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+        a:focus-visible, button:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(212,175,55,0.35), 0 0 0 6px rgba(11,42,74,0.35); border-radius: 6px; }
+        
+        /* Page transition effects */
+        body {
+            opacity: 0;
+            filter: blur(10px);
+            transition: opacity 0.6s ease, filter 0.6s ease;
+        }
+        
+        body.loaded {
+            opacity: 1;
+            filter: blur(0);
+        }
+        
+        /* 统一页面切换特效系统 - 完美流畅60fps */
+        .page-transition {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1e4a8b 0%, #2d5aa0 50%, #1e4a8b 100%);
+            z-index: 9999;
+            transform: translate3d(0, 0, 0) scale(1);
+            opacity: 1;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            pointer-events: none;
+            will-change: transform, opacity;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        
+        /* 切换动画状态 */
+        .page-transition.exit {
+            transform: translate3d(0, -100%, 0) scale(1.02);
+            opacity: 0;
+        }
+        
+        .page-transition.enter {
+            transform: translate3d(0, 100%, 0) scale(0.98);
+            opacity: 0;
+        }
+        
+        .page-transition.active {
+            transform: translate3d(0, 0, 0) scale(1);
+            opacity: 1;
+        }
+        
+        /* 页面内容动画 */
+        .page-content {
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            will-change: transform, opacity;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        
+        .page-content.fade-out {
+            opacity: 0;
+            transform: translate3d(0, -15px, 0) scale(0.98);
+        }
+        
+        .page-content.fade-in {
+            opacity: 1;
+            transform: translate3d(0, 0, 0) scale(1);
+        }
+        
+        /* 滚动动画系统 */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        .animate-on-scroll.animate-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .animate-on-scroll.animate-out {
+            opacity: 0;
+            transform: translateY(-30px);
+        }
+        
+        /* 不同方向的动画 */
+        .animate-left {
+            transform: translateX(-50px);
+        }
+        
+        .animate-left.animate-in {
+            transform: translateX(0);
+        }
+        
+        .animate-right {
+            transform: translateX(50px);
+        }
+        
+        .animate-right.animate-in {
+            transform: translateX(0);
+        }
+        
+        .animate-scale {
+            transform: scale(0.9);
+        }
+        
+        .animate-scale.animate-in {
+            transform: scale(1);
+        }
+        
+        /* 延迟动画 */
+        .animate-delay-1 { transition-delay: 0.1s; }
+        .animate-delay-2 { transition-delay: 0.2s; }
+        .animate-delay-3 { transition-delay: 0.3s; }
+        .animate-delay-4 { transition-delay: 0.4s; }
+        
+        /* 可读性优化 */
+        .intro-card p, .philosophy-item p, .service-content p, .advantage-content p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #444;
+            margin-bottom: 1rem;
+            font-weight: 400;
+            text-align: justify;
+            text-justify: inter-ideograph;
+        }
+        
+        .intro-card h3, .philosophy-item h3, .service-content h3, .advantage-content h3 {
+            font-size: 1.4rem;
+            line-height: 1.4;
+            margin-bottom: 1rem;
+            color: #1e4a8b;
+            font-weight: 700;
+        }
+        
+        .section-title {
+            font-size: 2.2rem;
+            line-height: 1.3;
+            margin-bottom: 2.5rem;
+            font-weight: 800;
+        }
+        
+        /* 增强文本对比度 */
+        .intro-card, .philosophy-item, .service-card, .advantage-card {
+            background: rgba(255, 255, 255, 0.98);
+            border: 1px solid rgba(30, 74, 139, 0.1);
+        }
+        
+        /* 改善段落间距 */
+        .intro-content, .team-services, .advantages-grid {
+            gap: 2rem;
+        }
+        
+        /* 优化移动端可读性 */
+        @media (max-width: 768px) {
+            .intro-card p, .philosophy-item p, .service-content p, .advantage-content p {
+                font-size: 1rem;
+                line-height: 1.7;
+            }
+            
+            .intro-card h3, .philosophy-item h3, .service-content h3, .advantage-content h3 {
+                font-size: 1.2rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+        
+        /* 页面加载状态 */
+        body.page-loading {
+            opacity: 0;
+            transform: translate3d(0, 20px, 0);
+        }
+        
+        body.page-loaded {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+        }
+    </style>
+</head>
+<body class="page-loading">
+    <div class="page-transition active"></div>
+    <div class="reading-progress"></div>
+    
+    <!-- 语言切换器 -->
+    <div class="language-switcher">
+        <a href="about.html" class="lang-link active">中文</a>
+        <a href="ja/about.html" class="lang-link">日本語</a>
+    </div>
+    
+    <!-- 导航栏 -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo-container">
+                <a href="home.html" class="logo">
+                    <img src="image/公司logo.png" alt="公司logo">
+                    <span class="logo-text">国际医疗健康促进中心</span>
+                </a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="home.html">
+                    <i class="fas fa-home"></i>
+                    <span class="nav-text">首页</span>
+                </a></li>
+                <li><a href="about.html" class="active">
+                    <i class="fas fa-info-circle"></i>
+                    <span class="nav-text">关于我们</span>
+                </a></li>
+                <li><a href="services.html">
+                    <i class="fas fa-heart-pulse"></i>
+                    <span class="nav-text">业务内容</span>
+                </a></li>
+                <li><a href="hospitals.html">
+                    <i class="fas fa-hospital"></i>
+                    <span class="nav-text">医院介绍</span>
+                </a></li>
+                <li><a href="contact.html">
+                    <i class="fas fa-phone"></i>
+                    <span class="nav-text">联系我们</span>
+                </a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 页面头部 -->
+    <div class="page-header reveal">
+        <h1>关于我们</h1>
+        <p>连接中日医疗资源，为您提供专业的海外医疗服务</p>
+    </div>
+
+    <!-- 企业介绍 -->
+    <section class="company-intro animate-on-scroll" id="companyIntro">
+        <div class="content-section">
+            <h2 class="section-title animate-on-scroll animate-delay-1">企业介绍</h2>
+            <div class="intro-content">
+                <div class="intro-card animate-on-scroll animate-delay-2">
+                    <div class="intro-header">
+                        <h3><i class="fas fa-lightbulb"></i> 企业理念 <span class="english">Corporate philosophy</span></h3>
+        </div>
+                    <p>信息全球化让赴日就医等海外医疗触手可及。我们始终将目光关注在日本跨境医疗这一新的服务领域，通过专业的医疗咨询服务为促进民生健康创造价值。</p>
+                </div>
+                
+                <div class="intro-card animate-on-scroll animate-delay-3">
+                    <div class="intro-header">
+                        <h3><i class="fas fa-bullseye"></i> 事业目标 <span class="english">Career goals</span></h3>
+                    </div>
+                    <p>坚持以【防患于未然】为医疗理念，以【追求健康美益求美】为服务使命，探索构建融【预防、检查、治疗】于一体的特色医疗服务体系。目前，我们与日本超过70所的医疗机构和120位以上的医生合作，为海内外人士在日体检·疾病治疗·再生医疗·美容医疗等方面提供跨境医疗相关的咨询服务。</p>
+                </div>
+                
+                <div class="intro-card animate-on-scroll animate-delay-4">
+                    <div class="intro-header">
+                        <h3><i class="fas fa-certificate"></i> 认证资质 <span class="english">Certification qualifications</span></h3>
+                    </div>
+                    <p>日本外务省认证医疗协调机构登录号：<strong>B-190</strong></p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 服务团队 -->
+    <section class="team animate-on-scroll" id="teamSection">
+        <div class="content-section">
+            <h2 class="section-title animate-on-scroll animate-delay-1">服务团队</h2>
+            <div class="team-intro animate-on-scroll animate-delay-2">
+                <p>MHPC致力于将日本最尖端的医疗技术<br>安全安心的医疗服务提供给海内外所需人士。</p>
+            </div>
+            <div class="team-services">
+                <div class="service-card animate-on-scroll animate-delay-3">
+                    <div class="service-image">
+                        <img src="image/医疗咨询.png" alt="医疗咨询" />
+                    </div>
+                    <div class="service-content">
+                        <h3>医疗咨询</h3>
+                        <p>拥有专业医师及医疗顾问团队，与日本顶级医疗机构深度合作，协助就诊者预约医疗机构以及相对病症的专家约诊服务。</p>
+                    </div>
+                </div>
+                
+                <div class="service-card animate-on-scroll animate-delay-4">
+                    <div class="service-image">
+                        <img src="image/健康管理.png" alt="健康管理" />
+                    </div>
+                    <div class="service-content">
+                        <h3>健康管理</h3>
+                        <p>为赴日就诊者提出最专业的医疗咨询和最佳方案建议。为就诊者建立私密型医疗档案，依据体检及诊疗结果，提供跟踪服务及必要的治疗协助。</p>
+                    </div>
+                </div>
+                
+                <div class="service-card animate-on-scroll animate-delay-1">
+                    <div class="service-image">
+                        <img src="image/医疗翻译.png" alt="医疗翻译" />
+                    </div>
+                    <div class="service-content">
+                        <h3>医疗翻译</h3>
+                        <p>专业医疗翻译团队负责整理翻译就诊者的病历和检查资料。必要时协助就诊者取得介绍信等就诊必要文件。</p>
+                    </div>
+                </div>
+                
+                <div class="service-card animate-on-scroll animate-delay-2">
+                    <div class="service-image">
+                        <img src="image/医疗担保.png" alt="医疗担保" />
+                    </div>
+                    <div class="service-content">
+                        <h3>医疗担保</h3>
+                        <p>协助需要长期在日治疗的就诊者办理医疗签证，并提供身元担保服务。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 赴日治疗优势 -->
+    <section class="treatment-advantages animate-on-scroll" id="treatmentAdvantages">
+        <div class="container">
+            <div class="section-header animate-on-scroll animate-delay-1">
+                <h2>赴日治疗优势</h2>
+                <p>日本医疗技术的卓越优势，为您的健康保驾护航</p>
+            </div>
+            
+            <div class="advantages-grid">
+                <div class="advantage-card animate-on-scroll animate-delay-2">
+                    <div class="advantage-icon">
+                        <i class="fas fa-microscope"></i>
+                    </div>
+                    <div class="advantage-content">
+                        <h3>先进的癌症检测技术</h3>
+                        <p>日本在癌症早期检测方面技术领先，采用多种先进检测手段，如PET-CT、MRI、基因检测、液体活检等，能够更早期、更准确地发现癌症。</p>
+                    </div>
+                </div>
+                
+                <div class="advantage-card animate-on-scroll animate-delay-3">
+                    <div class="advantage-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="advantage-content">
+                        <h3>多学科协作（MDT）诊疗模式</h3>
+                        <p>在日本，癌症治疗多采用多学科团队（MDT）模式，由肿瘤科、放射科、外科、病理科等多科医生协作，综合各方面的专业意见，为患者量身定制最优的治疗方案。有效整合各领域的治疗手段，提高治疗的科学性和精准度。</p>
+                    </div>
+                </div>
+                
+                <div class="advantage-card animate-on-scroll animate-delay-4">
+                    <div class="advantage-icon">
+                        <i class="fas fa-dna"></i>
+                    </div>
+                    <div class="advantage-content">
+                        <h3>个性化基因治疗与免疫疗法</h3>
+                        <p>日本近年来在癌症个性化治疗和免疫治疗方面取得了很大进展。基于患者的基因特征和癌症类型，制定专属的治疗方案，例如靶向药物治疗和CAR-T细胞疗法等。精准锁定癌细胞，减少对正常细胞的伤害，降低副作用，提高治疗效果。</p>
+                    </div>
+                </div>
+                
+                <div class="advantage-card animate-on-scroll animate-delay-1">
+                    <div class="advantage-icon">
+                        <i class="fas fa-radiation"></i>
+                    </div>
+                    <div class="advantage-content">
+                        <h3>高效放射治疗技术</h3>
+                        <p>日本在放射治疗方面技术精湛，如质子治疗和重粒子治疗，能够更精准地对癌症部位进行高强度的定向照射，对周围健康组织的损害降到最低。特别适合一些不易手术的癌症类型，如脑肿瘤、前列腺癌等。</p>
+                    </div>
+                </div>
+                
+                <div class="advantage-card animate-on-scroll animate-delay-2">
+                    <div class="advantage-icon">
+                        <i class="fas fa-cut"></i>
+                    </div>
+                    <div class="advantage-content">
+                        <h3>微创外科手术</h3>
+                        <p>微创手术技术方面日本在世界属领先地位，尤其在内窥镜手术和腹腔镜手术方面应用广泛。使得许多早期癌症患者能够避免开腹手术，减少了创伤和恢复时间，帮助患者更快回归正常生活。</p>
+                    </div>
+                </div>
+                
+                <div class="advantage-card animate-on-scroll animate-delay-3">
+                    <div class="advantage-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <div class="advantage-content">
+                        <h3>综合性康复和支持疗法</h3>
+                        <p>不只是局限于手术和药物治疗，还非常重视患者的康复和身心健康。在日本，癌症康复计划通常包括营养指导、心理支持、运动康复等，帮助患者在治疗后逐渐恢复体力和免疫力，改善生活质量。</p>
+                    </div>
+                </div>
+                
+                <div class="advantage-card animate-on-scroll animate-delay-4">
+                    <div class="advantage-icon">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <div class="advantage-content">
+                        <h3>临床试验和最新研究</h3>
+                        <p>日本的医疗机构积极参与全球最新的癌症治疗临床试验，许多新型药物和疗法在日本首次应用。患者可以在这里获得最新的治疗机会，并享受到严格管理的临床试验福利。由于医疗监管严格，患者在日本接受新疗法的安全性也得到了充分保障。</p>
+                    </div>
+                </div>
+                
+                <div class="advantage-card animate-on-scroll animate-delay-1">
+                    <div class="advantage-icon">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <div class="advantage-content">
+                        <h3>温馨贴心的患者支持</h3>
+                        <p>医护人员注重与患者的沟通，尊重患者的隐私和选择，确保每个治疗步骤都让患者了解且安心。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-main">
+                <div class="footer-left">
+                    <div class="footer-section">
+                        <h3>首页</h3>
+                        <ul>
+                            <li><a href="home.html">返回首页</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-section">
+                        <h3>关于我们</h3>
+                        <ul>
+                            <li><a href="about.html#company-intro">企业介绍</a></li>
+                            <li><a href="about.html#team">服务团队</a></li>
+                            <li><a href="about.html#treatment-advantages">赴日治疗优势</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-section">
+                        <h3>业务内容</h3>
+                        <ul>
+                            <li><a href="physical-exam.html">精密体检·癌症筛查</a></li>
+                            <li><a href="remote-consultation.html">难病治疗·远程问诊</a></li>
+                            <li><a href="regenerative-medicine.html">再生治疗·免疫治疗</a></li>
+                            <li><a href="beauty-anti-aging.html">美容整形·保健抗衰</a></li>
+                            <li><a href="international-business.html">国际化事务</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-section">
+                        <h3>医院介绍</h3>
+                        <ul>
+                            <li><a href="hospitals.html#checkup">精密体检医院</a></li>
+                            <li><a href="hospitals.html#treatment">难病治疗医院</a></li>
+                            <li><a href="hospitals.html#regeneration">再生医疗医院</a></li>
+                            <li><a href="hospitals.html#beauty">抗衰美容医院</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-section">
+                        <h3>联系我们</h3>
+                        <ul>
+                            <li><a href="contact.html">联系方式</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="footer-right">
+                    <div class="company-info">
+                        <h3>国际医疗健康促进中心</h3>
+                        <p>日本外务省认证医疗调度机构登录号：B-190</p>
+                        <p>地址：东京都丰岛区东池袋3-1-1 Sunshine60大厦45层</p>
+                        <p>邮箱：mhpc@i-mhpc.com</p>
+                        <p>电话：+81-3-4335-4208</p>
+                    </div>
+                    <div class="social-links">
+                        <a href="javascript:void(0)" class="social-link wechat" title="微信" onclick="showQRCode(event)">
+                            <i class="fab fa-weixin"></i>
+                        </a>
+                        <a href="https://www.instagram.com/mhpc5634?igsh=MWszandqYjB4NGZ3dQ%3D%3D&utm_source=qr" class="social-link instagram" title="Instagram" target="_blank">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://youtube.com/@mhpc_cn?si=i9bGFP2aTxZ-H5f_" class="social-link youtube" title="YouTube" target="_blank">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 国际医疗健康促进中心 版权所有</p>
+            </div>
+        </div>
+    </footer>
+    <script src="app.js"></script>
+    <script>
+        // 导航栏实时跟随页面滚动功能
+        document.addEventListener('DOMContentLoaded', function() {
+            const nav = document.querySelector('nav');
+            if (!nav) return;
+            
+            // 使用节流函数优化性能
+            let ticking = false;
+            
+            function updateNavPosition() {
+                const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+                nav.style.transform = `translateY(${scrollTop}px)`;
+                ticking = false;
+            }
+            
+            // 监听页面滚动 - 实时跟随
+            window.addEventListener('scroll', function() {
+                if (!ticking) {
+                    requestAnimationFrame(updateNavPosition);
+                    ticking = true;
+                }
+            });
+            
+            // 页面加载时初始化
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            nav.style.transform = `translateY(${scrollTop}px)`;
+        });
+        
+        // 统一页面切换特效系统
+        class PageTransition {
+            constructor() {
+                this.transition = document.querySelector('.page-transition');
+                this.body = document.body;
+                this.isTransitioning = false;
+                this.init();
+            }
+            
+            init() {
+                // 页面加载完成
+                window.addEventListener('load', () => {
+                    this.pageLoaded();
+                });
+                
+                // 拦截所有页面跳转
+                this.interceptNavigation();
+            }
+            
+            pageLoaded() {
+                // 页面加载动画
+                requestAnimationFrame(() => {
+                    this.body.classList.remove('page-loading');
+                    this.body.classList.add('page-loaded');
+                    
+                    // 隐藏过渡层
+                    setTimeout(() => {
+                        this.transition.classList.remove('active');
+                        this.transition.classList.add('exit');
+                    }, 100);
+                });
+            }
+            
+            interceptNavigation() {
+                // 拦截所有链接点击
+                document.addEventListener('click', (e) => {
+                    const link = e.target.closest('a[href$=".html"]');
+                    if (link && !link.target && !e.ctrlKey && !e.metaKey) {
+                        e.preventDefault();
+                        this.navigateTo(link.href);
+                    }
+                });
+            }
+            
+            navigateTo(url) {
+                if (this.isTransitioning) return;
+                this.isTransitioning = true;
+                
+                // 显示过渡层
+                this.transition.classList.remove('exit');
+                this.transition.classList.add('enter');
+                
+                // 页面内容淡出
+                const pageContent = document.querySelector('.page-content') || this.body;
+                pageContent.classList.add('fade-out');
+                
+                // 延迟跳转
+                setTimeout(() => {
+                    window.location.href = url;
+                }, 200);
+            }
+        }
+        
+        // 滚动动画系统
+        class ScrollAnimation {
+            constructor() {
+                this.animatedElements = document.querySelectorAll('.animate-on-scroll');
+                this.init();
+            }
+            
+            init() {
+                // 创建Intersection Observer
+                this.observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            // 元素进入视口时添加动画
+                            entry.target.classList.add('animate-in');
+                            entry.target.classList.remove('animate-out');
+                        } else {
+                            // 元素离开视口时添加淡出动画
+                            entry.target.classList.add('animate-out');
+                            entry.target.classList.remove('animate-in');
+                        }
+                    });
+                }, {
+                    threshold: 0.1, // 当元素10%可见时触发
+                    rootMargin: '0px 0px -50px 0px' // 提前50px触发动画
+                });
+                
+                // 观察所有需要动画的元素
+                this.animatedElements.forEach(element => {
+                    this.observer.observe(element);
+                });
+            }
+        }
+        
+        // 初始化滚动动画系统
+        new ScrollAnimation();
+        
+        // 初始化页面切换系统
+        new PageTransition();
+        
+        // 微信二维码弹窗功能
+        function showQRCode(event) {
+            event.preventDefault();
+            document.getElementById('qrModal').style.display = 'block';
+            // 滚动到页面最上方
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+        
+        function closeQRCode() {
+            document.getElementById('qrModal').style.display = 'none';
+        }
+        
+        // 点击ESC键关闭弹窗
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeQRCode();
+            }
+        });
+    </script>
+    
+    <!-- 微信二维码弹窗 -->
+    <div id="qrModal" class="qr-modal" onclick="closeQRCode()">
+        <div class="qr-modal-content" onclick="event.stopPropagation()">
+            <span class="qr-close" onclick="closeQRCode()">&times;</span>
+            <h3>关注我们的微信公众号</h3>
+            <img src="image/公众号二维码.png" alt="微信公众号二维码" class="qr-image">
+            <p>扫描二维码关注我们</p>
+        </div>
+    </div>
+    
+    <style>
+        .qr-modal {
+            display: none;
+            position: fixed;
+            z-index: 99999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+        
+        .qr-modal.show {
+            display: block !important;
+        }
+        
+        .qr-modal-content {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            max-width: 350px;
+            width: 85%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            z-index: 100000;
+        }
+        
+        .qr-close {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            color: #999;
+            transition: color 0.3s ease;
+        }
+        
+        .qr-close:hover {
+            color: #333;
+        }
+        
+        .qr-modal-content h3 {
+            color: #1e4a8b;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .qr-image {
+            max-width: 250px;
+            width: 100%;
+            height: auto;
+            margin: 1rem 0;
+            border-radius: 10px;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .qr-modal-content p {
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+        }
+    </style>
+</body>
+</html>

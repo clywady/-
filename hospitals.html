@@ -1,0 +1,2866 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>医院介绍 - 国际医疗健康促进中心</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="components.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        /* 全局性能优化 */
+        * {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            -webkit-transform: translateZ(0);
+            transform: translateZ(0);
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            position: relative;
+            min-height: 100vh;
+        }
+        
+        /* 导航栏 - 医疗科技感设计 */
+        nav {
+            position: fixed;
+            top: 0;
+            right: 0;
+            width: 60px;
+            height: 100vh;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            z-index: 1000;
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            border: none;
+            box-shadow: none;
+            overflow: hidden;
+            will-change: transform;
+            backface-visibility: hidden;
+        }
+        
+        nav::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(180deg, 
+                rgba(255, 255, 255, 0.05) 0%, 
+                rgba(255, 255, 255, 0.02) 50%, 
+                rgba(255, 255, 255, 0.04) 100%);
+            pointer-events: none;
+        }
+        
+        nav:hover {
+            width: 280px;
+            background: rgba(255, 255, 255, 0.05);
+            box-shadow: -2px 0 15px rgba(0, 123, 255, 0.08);
+        }
+        
+        .nav-container {
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem 0;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .logo-container {
+            margin-bottom: 2.5rem;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+            color: #333333;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            padding: 0.8rem 1rem;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .logo img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 2px solid #007BFF;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 123, 255, 0.2);
+            object-fit: cover;
+        }
+        
+        .logo-text {
+            opacity: 0;
+            transform: translateX(-20px);
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            font-weight: 500;
+            color: #333333;
+        }
+        
+        nav:hover .logo-text {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        nav:hover .logo {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-1px);
+            box-shadow: 0 4px 15px rgba(0, 123, 255, 0.15);
+        }
+        
+        nav:hover .logo img {
+            border-color: #FFD700;
+            box-shadow: 0 3px 12px rgba(255, 215, 0, 0.3);
+            transform: scale(1.05);
+        }
+        
+        .nav-links {
+            display: flex;
+            flex-direction: column;
+            list-style: none;
+            gap: 0.5rem;
+            width: 100%;
+            padding: 0 1rem;
+        }
+        
+        .nav-links a {
+            color: #333333;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 1rem;
+            padding: 1rem 1.2rem;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 0.5rem;
+        }
+        
+        nav:hover .nav-links a {
+            justify-content: center;
+        }
+        
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, 
+                rgba(0, 123, 255, 0.1) 0%, 
+                rgba(0, 123, 255, 0.05) 100%);
+            opacity: 0;
+            transition: all 0.3s ease;
+            border-radius: 12px;
+        }
+        
+        
+        .nav-links a:hover::before {
+            opacity: 1;
+        }
+        
+        
+        .nav-links a:hover {
+            color: #333333;
+            transform: translate3d(5px, 0, 0);
+            box-shadow: 0 4px 15px rgba(0, 123, 255, 0.15);
+            background: rgba(255, 255, 255, 0.1);
+        }
+        
+        .nav-links a i {
+            font-size: 1.2rem;
+            width: 20px;
+            height: 20px;
+            text-align: center;
+            line-height: 20px;
+            transition: all 0.3s ease;
+            color: #007BFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .nav-links a:hover i {
+            transform: scale(1.1);
+            color: #FFD700;
+        }
+        
+        .nav-text {
+            opacity: 0;
+            transform: translateX(-15px);
+            transition: all 0.3s ease;
+            white-space: nowrap;
+            font-weight: 500;
+            color: #333333;
+        }
+        
+        nav:hover .nav-text {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        
+        .nav-links a.active {
+            background: rgba(0, 123, 255, 0.1);
+            color: #333333;
+            border-color: rgba(0, 123, 255, 0.2);
+            box-shadow: 0 2px 10px rgba(0, 123, 255, 0.1);
+        }
+        
+        .nav-links a.active::before {
+            opacity: 1;
+        }
+        
+        
+        .nav-links a.active i {
+            color: #FFD700;
+        }
+        
+        /* 语言切换器 */
+        .language-switcher {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1001;
+            display: flex;
+            gap: 10px;
+        }
+        
+        .lang-link {
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.9);
+            color: #0066cc;
+            text-decoration: none;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .lang-link:hover {
+            background: #0066cc;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(0, 102, 204, 0.3);
+        }
+        
+        .lang-link.active {
+            background: #0066cc;
+            color: white;
+        }
+        
+        /* 页面头部 - 全屏背景展示 */
+        .page-header {
+            background: linear-gradient(135deg, rgba(30, 74, 139, 0.9) 0%, rgba(45, 90, 160, 0.8) 100%), url('image/yyjs.jpg') center/cover no-repeat;
+            color: white;
+            padding: 0;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('image/yyjs.jpg') center center / cover no-repeat;
+            z-index: -1;
+        }
+        
+        .page-header::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: -1;
+        }
+        
+        .page-header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 900;
+            text-shadow: 
+                0 0 4px rgba(255, 255, 255, 1),
+                0 0 8px rgba(255, 255, 255, 0.9),
+                0 0 12px rgba(255, 255, 255, 0.8),
+                0 0 16px rgba(255, 255, 255, 0.7),
+                0 0 20px rgba(255, 255, 255, 0.6),
+                0 4px 12px rgba(0, 0, 0, 0.8);
+            letter-spacing: 2px;
+            color: #ffffff;
+        }
+        
+        .page-header p {
+            font-size: 1.6rem;
+            color: #ffffff;
+            text-shadow: 
+                0 0 3px rgba(255, 255, 255, 1),
+                0 0 6px rgba(255, 255, 255, 0.9),
+                0 0 9px rgba(255, 255, 255, 0.8),
+                0 0 12px rgba(255, 255, 255, 0.7),
+                0 0 15px rgba(255, 255, 255, 0.6),
+                0 3px 8px rgba(0, 0, 0, 0.8);
+            font-weight: 600;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        /* 内容区域 */
+        .content-section {
+            padding: 5rem 80px 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            position: relative;
+            z-index: 10;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+            margin-top: -50px;
+        }
+        
+        .section-title {
+            font-size: 2rem;
+            color: #1e4a8b;
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 3px;
+            background: #ffd700;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        /* 医院卡片 */
+        .hospital-section {
+            position: relative;
+            margin-top: 3rem;
+        }
+        
+        .hospital-navigation {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(30, 74, 139, 0.9);
+            color: white;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+            z-index: 10;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .hospital-navigation:hover {
+            background: rgba(30, 74, 139, 1);
+            transform: translateY(-50%) scale(1.1);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .hospital-navigation.prev {
+            left: -25px;
+        }
+        
+        .hospital-navigation.next {
+            right: -25px;
+        }
+        
+        .hospital-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+            padding: 0 2rem;
+        }
+        
+        .hospital-card {
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+            transition: all 0.3s;
+            border: 2px solid #f0f0f0;
+            transform: scale(1.05);
+        }
+        
+        .hospital-card:hover {
+            transform: scale(1.05) translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.18);
+            border-color: #ffd700;
+        }
+        
+        .hospital-image {
+            aspect-ratio: 3/4;
+            background: linear-gradient(135deg, #e8f0fe, #f8f9fa);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            font-size: 1.2rem;
+            border-bottom: 3px solid #1e4a8b;
+            overflow: hidden;
+        }
+        
+        .hospital-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        
+        .hospital-info {
+            padding: 2rem;
+        }
+        
+        .hospital-name {
+            font-size: 1.3rem;
+            color: #1e4a8b;
+            margin-bottom: 1rem;
+            font-weight: bold;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            line-height: 1.2;
+        }
+        
+        .hospital-specialty {
+            color: #ffd700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+        
+        .hospital-description {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+        
+        .hospital-features {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .hospital-features li {
+            padding: 0.5rem 0;
+            color: #555;
+            position: relative;
+            padding-left: 1.5rem;
+        }
+        
+        .hospital-features li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: #1e4a8b;
+            font-weight: bold;
+        }
+        
+        .view-more {
+            display: inline-block;
+            margin-top: 1rem;
+            padding: 0.8rem 2rem;
+            background: linear-gradient(135deg, #1e4a8b, #2d5aa0);
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            transition: all 0.3s;
+            font-weight: 500;
+        }
+        
+        .view-more:hover {
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            color: #1e4a8b;
+            transform: translateX(5px);
+        }
+        
+        /* 提示信息 */
+        .notice {
+            background: #fff9e6;
+            border-left: 4px solid #ffd700;
+            padding: 2rem;
+            margin: 3rem 0;
+            border-radius: 10px;
+        }
+        
+        .notice h3 {
+            color: #1e4a8b;
+            margin-bottom: 1rem;
+        }
+        
+        .notice p {
+            color: #666;
+            line-height: 1.8;
+        }
+        
+        /* 页脚 */
+        footer {
+            background: linear-gradient(135deg, #1e4a8b 0%, #2d5aa0 100%);
+            color: white;
+            padding: 4rem 2rem 1rem;
+            margin-top: 4rem;
+        }
+        
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .footer-main {
+            display: flex;
+            gap: 3rem;
+            margin-bottom: 3rem;
+            align-items: flex-start;
+        }
+        
+        .footer-left {
+            flex: 2;
+            display: grid;
+            grid-template-columns: repeat(5, minmax(160px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .footer-right {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            position: relative;
+        }
+        
+        .footer-right::before {
+            content: '';
+            position: absolute;
+            left: -1.5rem;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        .footer-section h3 {
+            color: #ffd700;
+            font-size: 1.1rem;
+            margin-bottom: 1.2rem;
+            font-weight: 700;
+            border-bottom: 2px solid rgba(255, 215, 0, 0.3);
+            padding-bottom: 0.4rem;
+            white-space: nowrap;
+        }
+        
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        .footer-section li {
+            margin-bottom: 0.6rem;
+        }
+        
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            display: inline-block;
+            padding: 0.2rem 0;
+            white-space: nowrap;
+        }
+        
+        .footer-section a:hover {
+            color: #ffd700;
+            transform: translateX(5px);
+            text-shadow: 0 0 8px rgba(255, 215, 0, 0.5);
+        }
+        
+        .footer-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 3rem;
+            padding: 2rem 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .company-info h3 {
+            color: #ffd700;
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+            font-weight: 700;
+        }
+        
+        .company-info p {
+            margin: 0.4rem 0;
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.5;
+            font-size: 0.9rem;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        
+        .social-link {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1.3rem;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .social-link:hover {
+            transform: translateY(-3px) scale(1.1);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+        
+        .social-link.wechat:hover {
+            background: #1aad19;
+            color: white;
+        }
+        
+        .social-link.instagram:hover {
+            background: #E4405F;
+            color: white;
+        }
+        
+        .social-link.youtube:hover {
+            background: #FF0000;
+            color: white;
+        }
+        
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+        
+        .footer-bottom p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .page-header p {
+                font-size: 1.2rem;
+            }
+            
+            .content-section {
+                padding: 2rem 1rem;
+                margin-top: -30px;
+            }
+            
+            .footer-main {
+                flex-direction: column;
+                gap: 2rem;
+            }
+            
+            .footer-left {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.5rem;
+            }
+            
+            .footer-right {
+                align-items: center;
+                text-align: center;
+            }
+            
+            .footer-right::before {
+                display: none;
+            }
+            
+            .social-links {
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .footer-left {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            
+            footer {
+                padding: 3rem 1rem 1rem;
+            }
+        }
+        /* Modern Medical Design System */
+        :root {
+            --primary-blue: #0066cc;
+            --deep-blue: #004299;
+            --accent-teal: #00a8cc;
+            --soft-green: #28a745;
+            --warm-gold: #ffc107;
+            --pure-white: #ffffff;
+            --soft-gray: #f8f9fa;
+            --medium-gray: #6c757d;
+            --dark-text: #2c3e50;
+            --light-shadow: 0 2px 20px rgba(0,102,204,0.1);
+            --medium-shadow: 0 8px 30px rgba(0,102,204,0.15);
+            --strong-shadow: 0 15px 40px rgba(0,102,204,0.2);
+        }
+
+        body { 
+            background: var(--pure-white); 
+            color: var(--dark-text);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            line-height: 1.7;
+            position: relative;
+            min-height: 100vh;
+        }
+        nav { 
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0,102,204,0.1);
+            box-shadow: var(--light-shadow);
+        }
+        .nav-links a { 
+            color: var(--dark-text);
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+        }
+        .nav-links a:hover, .nav-links a.active { 
+            color: var(--primary-blue);
+            background: rgba(0,102,204,0.08);
+        }
+        .page-header { 
+            background: linear-gradient(135deg, 
+                rgba(0,102,204,0.05) 0%, 
+                rgba(0,168,204,0.08) 50%, 
+                rgba(40,167,69,0.05) 100%);
+            color: var(--dark-text);
+        }
+        
+        .page-header h1 {
+            color: var(--dark-text);
+        }
+        
+        .page-header p {
+            color: var(--dark-text);
+        }
+        h1, h2, h3, h4 { color: var(--dark-text); }
+        .hospital-card { 
+            background: var(--pure-white);
+            box-shadow: var(--light-shadow);
+            border-color: rgba(0,102,204,0.08);
+        }
+        .hospital-card:hover { 
+            box-shadow: var(--strong-shadow);
+            border-color: var(--primary-blue);
+        }
+        .hospital-specialty { color: var(--primary-blue); }
+        .view-more { 
+            background: linear-gradient(135deg, var(--primary-blue), var(--accent-teal)); 
+            color: white; 
+        }
+        footer { background: var(--dark-text); }
+
+        /* Grid utilities */
+        .grid { display: grid; gap: 2rem; }
+        .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        @media (max-width: 992px) { .grid-3 { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 640px) { .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+        
+        /* 移动端专门优化 */
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            
+            .hero {
+                padding: 2rem 1rem;
+                text-align: center;
+            }
+            
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            
+            .hero-content p {
+                font-size: 1rem;
+            }
+            
+            .hospital-section {
+                padding: 2rem 1rem;
+            }
+            
+            .hospital-navigation {
+                width: 40px;
+                height: 40px;
+                font-size: 1.2rem;
+            }
+            
+            .hospital-navigation.prev {
+                left: -20px;
+            }
+            
+            .hospital-navigation.next {
+                right: -20px;
+            }
+            
+            .hospital-card {
+                padding: 1.5rem;
+                margin-bottom: 1rem;
+            }
+            
+            .hospital-card h3 {
+                font-size: 1.1rem;
+            }
+            
+            .hospital-name {
+                font-size: 1.1rem;
+            }
+            
+            .hospital-card p {
+                font-size: 0.9rem;
+            }
+            
+            /* 导航栏移动端优化 */
+            nav {
+                width: 50px;
+            }
+            
+            .nav-links a {
+                padding: 8px;
+                font-size: 0.8rem;
+            }
+            
+            .nav-links a i {
+                font-size: 1rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .hero {
+                padding: 1.5rem 0.5rem;
+            }
+            
+            .hero-content h1 {
+                font-size: 1.8rem;
+            }
+            
+            .hospital-section {
+                padding: 1.5rem 0.5rem;
+            }
+            
+            .hospital-navigation {
+                width: 35px;
+                height: 35px;
+                font-size: 1rem;
+            }
+            
+            .hospital-navigation.prev {
+                left: -15px;
+            }
+            
+            .hospital-navigation.next {
+                right: -15px;
+            }
+            
+            .hospital-card {
+                padding: 1rem;
+            }
+            
+            .hospital-card h3 {
+                font-size: 1rem;
+            }
+            
+            .hospital-name {
+                font-size: 1rem;
+            }
+            
+            .hospital-card p {
+                font-size: 0.85rem;
+            }
+        }
+
+        a:focus-visible, button:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(212,175,55,0.35), 0 0 0 6px rgba(11,42,74,0.35); border-radius: 6px; }
+        
+        /* Page transition effects */
+        body {
+            opacity: 0;
+            filter: blur(10px);
+            transition: opacity 0.6s ease, filter 0.6s ease;
+        }
+        
+        body.loaded {
+            opacity: 1;
+            filter: blur(0);
+        }
+        
+        /* 统一页面切换特效系统 - 完美流畅60fps */
+        .page-transition {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1e4a8b 0%, #2d5aa0 50%, #1e4a8b 100%);
+            z-index: 9999;
+            transform: translate3d(0, 0, 0) scale(1);
+            opacity: 1;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            pointer-events: none;
+            will-change: transform, opacity;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        
+        /* 切换动画状态 */
+        .page-transition.exit {
+            transform: translate3d(0, -100%, 0) scale(1.02);
+            opacity: 0;
+        }
+        
+        .page-transition.enter {
+            transform: translate3d(0, 100%, 0) scale(0.98);
+            opacity: 0;
+        }
+        
+        .page-transition.active {
+            transform: translate3d(0, 0, 0) scale(1);
+            opacity: 1;
+        }
+        
+        /* 页面内容动画 */
+        .page-content {
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            will-change: transform, opacity;
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        
+        .page-content.fade-out {
+            opacity: 0;
+            transform: translate3d(0, -15px, 0) scale(0.98);
+        }
+        
+        .page-content.fade-in {
+            opacity: 1;
+            transform: translate3d(0, 0, 0) scale(1);
+        }
+        
+        /* 滚动动画系统 */
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        .animate-on-scroll.animate-in {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .animate-on-scroll.animate-out {
+            opacity: 0;
+            transform: translateY(-30px);
+        }
+        
+        /* 不同方向的动画 */
+        .animate-left {
+            transform: translateX(-50px);
+        }
+        
+        .animate-left.animate-in {
+            transform: translateX(0);
+        }
+        
+        .animate-right {
+            transform: translateX(50px);
+        }
+        
+        .animate-right.animate-in {
+            transform: translateX(0);
+        }
+        
+        .animate-scale {
+            transform: scale(0.9);
+        }
+        
+        .animate-scale.animate-in {
+            transform: scale(1);
+        }
+        
+        /* 延迟动画 */
+        .animate-delay-1 { transition-delay: 0.1s; }
+        .animate-delay-2 { transition-delay: 0.2s; }
+        .animate-delay-3 { transition-delay: 0.3s; }
+        .animate-delay-4 { transition-delay: 0.4s; }
+        
+        /* 可读性优化 */
+        .hospital-card p, .service-card p, .advantage-content p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #444;
+            margin-bottom: 1rem;
+            font-weight: 400;
+            text-align: justify;
+            text-justify: inter-ideograph;
+        }
+        
+        .hospital-card h3, .service-card h3, .advantage-content h3 {
+            font-size: 1.4rem;
+            line-height: 1.4;
+            margin-bottom: 1rem;
+            color: #1e4a8b;
+            font-weight: 700;
+        }
+        
+        .section-title {
+            font-size: 2.2rem;
+            line-height: 1.3;
+            margin-bottom: 2.5rem;
+            font-weight: 800;
+        }
+        
+        /* 增强文本对比度 */
+        .hospital-card, .service-card, .advantage-card {
+            background: rgba(255, 255, 255, 0.98);
+            border: 1px solid rgba(30, 74, 139, 0.1);
+        }
+        
+        /* 改善段落间距 */
+        .hospitals-grid, .services-grid, .advantages-grid {
+            gap: 2rem;
+        }
+        
+        /* 优化移动端可读性 */
+        @media (max-width: 768px) {
+            .hospital-card p, .service-card p, .advantage-content p {
+                font-size: 1rem;
+                line-height: 1.7;
+            }
+            
+            .hospital-card h3, .service-card h3, .advantage-content h3 {
+                font-size: 1.2rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+        
+        /* 页面加载状态 */
+        body.page-loading {
+            opacity: 0;
+            transform: translate3d(0, 20px, 0);
+        }
+        
+        body.page-loaded {
+            opacity: 1;
+            transform: translate3d(0, 0, 0);
+        }
+        
+        /* PDF模态框样式 */
+        .pdf-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(0, 0, 0, 0.75);
+            z-index: 10000;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            transition: all 0.3s ease;
+            overflow: hidden;
+        }
+        
+        .pdf-modal.active {
+            display: flex;
+        }
+        
+        .pdf-modal-content {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.25);
+            max-width: 90vw;
+            max-height: 90vh;
+            width: 1000px;
+            height: 700px;
+            position: relative;
+            overflow: hidden;
+            transform: scale(0.95);
+            transition: transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            margin: auto;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .pdf-modal.active .pdf-modal-content {
+            transform: scale(1);
+        }
+        
+        .pdf-modal-header {
+            background: linear-gradient(135deg, #1e4a8b, #2d5aa0);
+            color: white;
+            padding: 1.2rem 1.8rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 20px 20px 0 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .pdf-modal-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin: 0;
+            letter-spacing: 0.5px;
+            color: white;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .pdf-modal-close {
+            background: rgba(255, 255, 255, 0.1);
+            border: none;
+            color: white;
+            font-size: 1.4rem;
+            cursor: pointer;
+            padding: 0.6rem;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+        }
+        
+        .pdf-modal-close:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: scale(1.05);
+        }
+        
+        .pdf-modal-body {
+            height: calc(100% - 60px);
+            position: relative;
+        }
+        
+        .pdf-iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 0 0 20px 20px;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+        
+        .pdf-loading {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: #666;
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+        }
+        
+        .pdf-loading-spinner {
+            width: 45px;
+            height: 45px;
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #1e4a8b;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1.2rem;
+        }
+        
+        .pdf-loading p {
+            font-size: 1rem;
+            font-weight: 500;
+            margin: 0;
+            color: #555;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* 移动端PDF模态框优化 */
+        @media (max-width: 768px) {
+            .pdf-modal-content {
+                width: 95vw;
+                height: 90vh;
+                margin: 0.5rem;
+                border-radius: 15px;
+            }
+            
+            .pdf-modal-header {
+                padding: 1rem 1.2rem;
+                border-radius: 15px 15px 0 0;
+            }
+            
+            .pdf-modal-title {
+                font-size: 1.1rem;
+            }
+            
+            .pdf-modal-close {
+                width: 38px;
+                height: 38px;
+                font-size: 1.3rem;
+            }
+            
+            .pdf-iframe {
+                border-radius: 0 0 15px 15px;
+            }
+            
+            .pdf-loading {
+                padding: 1.5rem;
+                border-radius: 12px;
+            }
+            
+            .pdf-loading-spinner {
+                width: 40px;
+                height: 40px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .pdf-modal-content {
+                width: 98vw;
+                height: 92vh;
+                margin: 0.2rem;
+            }
+            
+            .pdf-modal-header {
+                padding: 0.8rem 1rem;
+            }
+            
+            .pdf-modal-title {
+                font-size: 1rem;
+            }
+            
+            .pdf-modal-close {
+                width: 35px;
+                height: 35px;
+                font-size: 1.2rem;
+            }
+        }
+        
+        /* 分类栏样式 */
+        .category-section {
+            margin: 4rem 0;
+            padding: 2rem 0;
+        }
+        
+        .category-title {
+            font-size: 2.2rem;
+            color: #1e4a8b;
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+            padding-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 1rem;
+        }
+        
+        .category-title i {
+            font-size: 2rem;
+            color: #ffd700;
+        }
+        
+        .category-title::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, #1e4a8b, #ffd700, #1e4a8b);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        /* 医院轮播样式 */
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            max-width: 1000px;
+            height: 500px;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            margin: 1.5rem auto;
+        }
+        
+        .carousel-track {
+            display: flex;
+            height: 100%;
+            position: relative;
+            transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            padding: 0 20px;
+        }
+        
+        .carousel-card {
+            min-width: 280px;
+            height: 450px;
+            margin: 0 12px;
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            top: 25px;
+            will-change: transform;
+            backface-visibility: hidden;
+        }
+        
+        .carousel-card:hover {
+            transform: translate3d(0, -5px, 0);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .card-image {
+            height: 180px;
+            width: 100%;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+        
+        .card-content {
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 0;
+        }
+        
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            border-left: 3px solid;
+            padding-left: 10px;
+            line-height: 1.2;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            height: 1.4rem;
+        }
+        
+        .card-description {
+            color: #7f8c8d;
+            line-height: 1.5;
+            font-size: 0.9rem;
+            flex-grow: 1;
+            overflow-y: auto;
+            margin-top: 8px;
+            min-height: 140px;
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .card-category {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            margin-top: auto;
+            color: white;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            align-self: flex-start;
+            flex-shrink: 0;
+        }
+        
+        
+        /* 精密体检类别样式 - 蓝色系 */
+        .category-checkup .card-image {
+            background-color: #e3f2fd;
+        }
+        
+        .category-checkup .card-title {
+            border-left-color: #2196f3;
+        }
+        
+        .category-checkup .card-category {
+            background-color: #2196f3;
+        }
+        
+        /* 难病治疗类别样式 - 绿色系 */
+        .category-treatment .card-image {
+            background-color: #e8f5e9;
+        }
+        
+        .category-treatment .card-title {
+            border-left-color: #4caf50;
+        }
+        
+        .category-treatment .card-category {
+            background-color: #4caf50;
+        }
+        
+        /* 再生医疗类别样式 - 紫色系 */
+        .category-regeneration .card-image {
+            background-color: #f3e5f5;
+        }
+        
+        .category-regeneration .card-title {
+            border-left-color: #9c27b0;
+        }
+        
+        .category-regeneration .card-category {
+            background-color: #9c27b0;
+        }
+        
+        /* 抗衰美容类别样式 - 粉红色系 */
+        .category-beauty .card-image {
+            background-color: #fce4ec;
+        }
+        
+        .category-beauty .card-title {
+            border-left-color: #e91e63;
+        }
+        
+        .category-beauty .card-category {
+            background-color: #e91e63;
+        }
+        
+        /* 书页样式导航 */
+        .book-pages-container {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 3rem auto;
+            padding: 0 2rem;
+        }
+        
+        .book-page {
+            position: relative;
+            height: 280px;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+        
+        .book-page:hover {
+            transform: translateY(-10px) rotateY(5deg);
+        }
+        
+        .page-content {
+            position: relative;
+            height: 100%;
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            border-radius: 15px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 2;
+            transition: all 0.3s ease;
+        }
+        
+        .book-page:hover .page-content {
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+            transform: translateZ(10px);
+        }
+        
+        .page-shadow {
+            position: absolute;
+            top: 8px;
+            left: 8px;
+            right: -8px;
+            bottom: -8px;
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.1) 0%, rgba(0, 0, 0, 0.05) 100%);
+            border-radius: 15px;
+            z-index: 1;
+            transition: all 0.3s ease;
+        }
+        
+        .book-page:hover .page-shadow {
+            top: 12px;
+            left: 12px;
+            right: -12px;
+            bottom: -12px;
+        }
+        
+        .page-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            font-size: 2rem;
+            color: white;
+            transition: all 0.3s ease;
+        }
+        
+        .book-page[data-category="精密体检"] .page-icon {
+            background: linear-gradient(135deg, #2196f3, #1976d2);
+        }
+        
+        .book-page[data-category="难病治疗"] .page-icon {
+            background: linear-gradient(135deg, #4caf50, #388e3c);
+        }
+        
+        .book-page[data-category="再生医疗"] .page-icon {
+            background: linear-gradient(135deg, #9c27b0, #7b1fa2);
+        }
+        
+        .book-page[data-category="抗衰美容"] .page-icon {
+            background: linear-gradient(135deg, #e91e63, #c2185b);
+        }
+        
+        .book-page:hover .page-icon {
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .page-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2c3e50;
+            margin-bottom: 0.8rem;
+            transition: all 0.3s ease;
+        }
+        
+        .book-page:hover .page-title {
+            color: #1e4a8b;
+        }
+        
+        .page-description {
+            color: #7f8c8d;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        
+        /* 医院详情展示区域 */
+        .hospital-details-section {
+            padding: 3rem 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+            min-height: 500px;
+            display: none;
+        }
+        
+        .hospital-details-section.hidden {
+            display: none;
+        }
+        
+        .details-title {
+            font-size: 2rem;
+            color: #1e4a8b;
+            text-align: center;
+            margin-bottom: 2rem;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+        
+        .details-title::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, #1e4a8b, #ffd700, #1e4a8b);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, #1e4a8b, #2d5aa0);
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            margin-bottom: 2rem;
+        }
+        
+        .back-button:hover {
+            background: linear-gradient(135deg, #ffd700, #ffed4e);
+            color: #1e4a8b;
+            transform: translateX(-5px);
+        }
+        
+        /* 轮播提示样式 */
+        .carousel-hint {
+            text-align: center;
+            color: #7f8c8d;
+            font-size: 0.8rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            opacity: 0.8;
+            transition: opacity 0.3s ease;
+        }
+        
+        .carousel-hint i {
+            font-size: 0.9rem;
+            color: #1e4a8b;
+        }
+        
+        .carousel-hint:hover {
+            opacity: 1;
+        }
+        
+        @media (max-width: 768px) {
+            .book-pages-container {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+                margin: 2rem auto;
+                padding: 0 1rem;
+            }
+            
+            .book-page {
+                height: 240px;
+            }
+            
+            .page-content {
+                padding: 1.5rem;
+            }
+            
+            .page-icon {
+                width: 60px;
+                height: 60px;
+                font-size: 1.5rem;
+                margin-bottom: 1rem;
+            }
+            
+            .page-title {
+                font-size: 1.3rem;
+            }
+            
+            .page-description {
+                font-size: 0.9rem;
+            }
+            
+            .details-title {
+                font-size: 2rem;
+                margin-bottom: 2rem;
+            }
+            
+            .carousel-hint {
+                font-size: 0.75rem;
+                margin-bottom: 0.8rem;
+            }
+            
+            .hospital-details-section {
+                padding: 2rem 1rem;
+            }
+            
+            .carousel-card {
+                min-width: 250px;
+                height: 420px;
+            }
+            
+            .card-image {
+                height: 170px;
+            }
+            
+            .card-title {
+                font-size: 1rem;
+                height: 1.3rem;
+            }
+            
+            .carousel-container {
+                height: 470px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .book-pages-container {
+                gap: 1rem;
+                margin: 1.5rem auto;
+            }
+            
+            .book-page {
+                height: 200px;
+            }
+            
+            .page-content {
+                padding: 1rem;
+            }
+            
+            .page-icon {
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+                margin-bottom: 0.8rem;
+            }
+            
+            .page-title {
+                font-size: 1.1rem;
+                margin-bottom: 0.5rem;
+            }
+            
+            .page-description {
+                font-size: 0.85rem;
+                margin-bottom: 0.8rem;
+            }
+            
+            
+            .details-title {
+                font-size: 1.8rem;
+            }
+            
+            .carousel-hint {
+                font-size: 0.7rem;
+                margin-bottom: 0.6rem;
+            }
+            
+            .carousel-card {
+                min-width: 220px;
+                margin: 0 8px;
+                height: 400px;
+            }
+            
+            .card-image {
+                height: 160px;
+            }
+            
+            .card-title {
+                font-size: 0.95rem;
+                height: 1.2rem;
+            }
+            
+            .carousel-container {
+                height: 450px;
+            }
+        }
+
+        /* 微信二维码弹窗样式 */
+        .qr-modal {
+            display: none;
+            position: fixed;
+            z-index: 99999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+        
+        .qr-modal.show {
+            display: block !important;
+        }
+        
+        .qr-modal-content {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            max-width: 350px;
+            width: 85%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            z-index: 100000;
+        }
+        
+        .qr-close {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            color: #999;
+            transition: color 0.3s ease;
+        }
+        
+        .qr-close:hover {
+            color: #333;
+        }
+        
+        .qr-modal-content h3 {
+            color: #1e4a8b;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .qr-image {
+            max-width: 250px;
+            width: 100%;
+            height: auto;
+            margin: 1rem 0;
+            border-radius: 10px;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .qr-modal-content p {
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+<body class="page-loading">
+    <div class="page-transition active"></div>
+    <div class="reading-progress"></div>
+    
+    <!-- 语言切换器 -->
+    <div class="language-switcher">
+        <a href="hospitals.html" class="lang-link active">中文</a>
+        <a href="ja/hospitals.html" class="lang-link">日本語</a>
+    </div>
+    
+    <!-- PDF模态框 -->
+    <div class="pdf-modal" id="pdfModal">
+        <div class="pdf-modal-content">
+            <div class="pdf-modal-header">
+                <h3 class="pdf-modal-title" id="pdfModalTitle">DN影像诊断中心 - 详细资料</h3>
+                <button class="pdf-modal-close" id="pdfModalClose">&times;</button>
+            </div>
+            <div class="pdf-modal-body">
+                <div class="pdf-loading" id="pdfLoading">
+                    <div class="pdf-loading-spinner"></div>
+                    <p>正在加载PDF文件...</p>
+                </div>
+                <iframe class="pdf-iframe" id="pdfIframe" style="display: none;"></iframe>
+            </div>
+        </div>
+    </div>
+    <!-- 导航栏 -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo-container">
+                <a href="home.html" class="logo">
+                    <img src="image/公司logo.png" alt="公司logo">
+                    <span class="logo-text">国际医疗健康促进中心</span>
+                </a>
+            </div>
+            <ul class="nav-links">
+                <li><a href="home.html">
+                    <i class="fas fa-home"></i>
+                    <span class="nav-text">首页</span>
+                </a></li>
+                <li><a href="about.html">
+                    <i class="fas fa-info-circle"></i>
+                    <span class="nav-text">关于我们</span>
+                </a></li>
+                <li><a href="services.html">
+                    <i class="fas fa-heart-pulse"></i>
+                    <span class="nav-text">业务内容</span>
+                </a></li>
+                <li><a href="hospitals.html" class="active">
+                    <i class="fas fa-hospital"></i>
+                    <span class="nav-text">医院介绍</span>
+                </a></li>
+                <li><a href="contact.html">
+                    <i class="fas fa-phone"></i>
+                    <span class="nav-text">联系我们</span>
+                </a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 页面头部 -->
+    <div class="page-header reveal">
+        <h1>合作医院</h1>
+        <p>与日本顶级医疗机构建立深度合作关系</p>
+    </div>
+
+    <!-- 医院分类导航 -->
+    <section class="content-section animate-on-scroll" id="hospitalCategories">
+        <h2 class="section-title animate-on-scroll animate-delay-1">主要合作医院</h2>
+        
+        <!-- 四个书页样式导航 -->
+        <div class="book-pages-container">
+            <div class="book-page animate-on-scroll animate-delay-2" data-category="精密体检">
+                <div class="page-content">
+                    <div class="page-icon">
+                        <i class="fas fa-stethoscope"></i>
+                </div>
+                    <h3 class="page-title">精密体检</h3>
+                    <p class="page-description">专业体检服务，早期发现健康问题</p>
+                </div>
+                <div class="page-shadow"></div>
+            </div>
+
+            <div class="book-page animate-on-scroll animate-delay-3" data-category="难病治疗">
+                <div class="page-content">
+                    <div class="page-icon">
+                        <i class="fas fa-heartbeat"></i>
+                </div>
+                    <h3 class="page-title">难病治疗</h3>
+                    <p class="page-description">疑难病症专业治疗，先进医疗技术</p>
+                </div>
+                <div class="page-shadow"></div>
+            </div>
+
+            <div class="book-page animate-on-scroll animate-delay-4" data-category="再生医疗">
+                <div class="page-content">
+                    <div class="page-icon">
+                        <i class="fas fa-dna"></i>
+                </div>
+                    <h3 class="page-title">再生医疗</h3>
+                    <p class="page-description">干细胞治疗，再生医学前沿技术</p>
+                </div>
+                <div class="page-shadow"></div>
+            </div>
+
+            <div class="book-page animate-on-scroll animate-delay-1" data-category="抗衰美容">
+                <div class="page-content">
+                    <div class="page-icon">
+                        <i class="fas fa-spa"></i>
+                </div>
+                    <h3 class="page-title">抗衰美容</h3>
+                    <p class="page-description">美容整形，抗衰老专业服务</p>
+                </div>
+                <div class="page-shadow"></div>
+            </div>
+                </div>
+    </section>
+    
+    <!-- 医院详情展示区域 -->
+    <section class="hospital-details-section animate-on-scroll" id="hospitalDetails">
+        <!-- 动态内容将通过JavaScript生成 -->
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-main">
+                <div class="footer-left">
+                    <div class="footer-section">
+                        <h3>首页</h3>
+                        <ul>
+                            <li><a href="home.html">返回首页</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-section">
+                        <h3>关于我们</h3>
+                        <ul>
+                            <li><a href="about.html#company-intro">企业介绍</a></li>
+                            <li><a href="about.html#team">服务团队</a></li>
+                            <li><a href="about.html#treatment-advantages">赴日治疗优势</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-section">
+                        <h3>业务内容</h3>
+                        <ul>
+                            <li><a href="physical-exam.html">精密体检·癌症筛查</a></li>
+                            <li><a href="remote-consultation.html">难病治疗·远程问诊</a></li>
+                            <li><a href="regenerative-medicine.html">再生治疗·免疫治疗</a></li>
+                            <li><a href="beauty-anti-aging.html">美容整形·保健抗衰</a></li>
+                            <li><a href="international-business.html">国际化事务</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-section">
+                        <h3>医院介绍</h3>
+                        <ul>
+                            <li><a href="hospitals.html#checkup">精密体检医院</a></li>
+                            <li><a href="hospitals.html#treatment">难病治疗医院</a></li>
+                            <li><a href="hospitals.html#regeneration">再生医疗医院</a></li>
+                            <li><a href="hospitals.html#beauty">抗衰美容医院</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-section">
+                        <h3>联系我们</h3>
+                        <ul>
+                            <li><a href="contact.html">联系方式</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="footer-right">
+                    <div class="company-info">
+                        <h3>国际医疗健康促进中心</h3>
+                        <p>日本外务省认证医疗调度机构登录号：B-190</p>
+                <p>地址：东京都丰岛区东池袋3-1-1 Sunshine60大厦45层</p>
+                <p>邮箱：mhpc@i-mhpc.com</p>
+                <p>电话：+81-3-4335-4208</p>
+            </div>
+                    <div class="social-links">
+                        <a href="javascript:void(0)" class="social-link wechat" title="微信" onclick="showQRCode(event)">
+                            <i class="fab fa-weixin"></i>
+                        </a>
+                        <a href="https://www.instagram.com/mhpc5634?igsh=MWszandqYjB4NGZ3dQ%3D%3D&utm_source=qr" class="social-link instagram" title="Instagram" target="_blank">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://youtube.com/@mhpc_cn?si=i9bGFP2aTxZ-H5f_" class="social-link youtube" title="YouTube" target="_blank">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 国际医疗健康促进中心 版权所有</p>
+            </div>
+        </div>
+    </footer>
+    <script src="app.js"></script>
+    <script>
+        // 医疗机构数据
+        const medicalInstitutions = [
+            {
+                name: "东京大学附属医院国际体检中心",
+                description: "东京大学附属医院提供日本先端医疗其中进行健康检查的'国际体检中心受到世界的瞩目。院内的豪华套餐原是为日本政界，商界要员专门设计的会员制体检套餐，入会不仅有严格的条件还需要缴纳高额的会费。",
+                category: "精密体检",
+                image: "image/东京大学附属医院国际体检中心 .png",
+                pdfFile: "file/东京大学附属医院国际体检中心 .pdf"
+            },
+            {
+                name: "国立国际医疗研究中心",
+                description: "国立国际医疗研究中心医院的前身国立东京第一医院是日本首家实施综合体检的医院。该院作为国家中心医院建院以来一直肩负着推进日本国际医疗合作的重任。",
+                category: "精密体检",
+                image: "image/国立国际医疗研究中心 .jpeg",
+                pdfFile: "file/国立国际医疗研究中心体检.pdf"
+            },
+            {
+                name: "湘南镰仓综合医院",
+                description: "湘南镰仓综合病院坐落于距离日本47公里的神奈川县镰仓市，自1988年开业以来，一直为日本和国外患者提供医疗体检服务，是集医疗、研究和教育为一体的综合病院。",
+                category: "精密体检",
+                image: "image/湘南镰仓综合医院  .jpeg",
+                pdfFile: "file/湘南镰仓综合医院.pdf"
+            },
+            {
+                name: "圣路加国际医院附属体检中心",
+                description: "是面对日本高端人群的会员制体检中心。体检后需精密检查或治疗可介绍到圣路加国际医院，为您提供安心就医渠道。",
+                category: "精密体检",
+                image: "image/圣路加国际医院附属体检中心    .jpeg"
+            },
+            {
+                name: "德州会大阪国际体检中心TIMC",
+                description: "归属于日本第一大民营医疗集团。先进检查结合顶级设备。包括牙科在内，深度丰富的综合型检查。多层级全方位，检治一体。日本面积最大级体检中心，可享受VIP房间。",
+                category: "精密体检",
+                image: "image/德州会大阪国际体检中心TIMC.jpeg",
+                pdfFile: "file/德州会大阪国际体检中心TIMC.pdf"
+            },
+            {
+                name: "Medlock综合体检医院",
+                description: "位于东京，由日本心脏外科领域被誉为【神之手】的权威专家須磨久善教授建立，致力于通过 MRI、CT 拍摄的精密图像诊断,胃部内窥镜检查、妇科体检等项目进行全身脏器的综合性检查。",
+                category: "精密体检",
+                image: "image/Medlock综合体检医院.png"
+            },
+            {
+                name: "DN影像诊断中心",
+                description: "DN影像诊断中心东京，是一家专注于MRI、CT等影像诊断的影像中心，提供日本研发的全世界最新DWIBS（背景抑制扩散加权成像）,类PET癌筛检查放射科专家读片，更高效更安心。",
+                category: "精密体检",
+                image: "image/DN影像诊断中心.jpeg",
+                pdfFile: "file/dneizou.pdf"
+            },
+            {
+                name: "女性LIFE CLINIC",
+                description: "提供针对女性的综合健康检查、咨询、疾病治疗。由女性医生组成的专家团队对女性的身心进行最专业的呵护。对马琉璃子院长因其对女性健康领域所做的贡献，曾荣获日本多项大奖。",
+                category: "精密体检",
+                image: "image/女性LIFE CLINIC.jpeg",
+                pdfFile: "file/女性LIFE CLINIC.pdf"
+            },
+            {
+                name: "心脏血管研究所 附属医院",
+                description: "该医院已有60多年的历史。拥有先进的医疗设备，高素质、经验丰富的员工，可为心脏疾病患者提供世界一流的医疗服务，如先进的心脏导管介入治疗、冠状动脉/血管内支架植入术，心血管手术，射频导管消融术，起搏器/ ICD(植入式心律转复除颤器)植入术等。",
+                category: "难病治疗",
+                image: "image/心脏血管研究所 附属医院.jpg"
+            },
+            {
+                name: "伊藤病院",
+                description: "创建于1937年，成立至今已有80多年的历史。是日本甲状腺癌外科治疗的成绩榜上常年排名第一，还是亚洲知名的甲状腺专科医院。有着丰厚的医师资源和高精准的诊断能力，和完善的治疗体制。",
+                category: "难病治疗",
+                image: "image/伊藤病院.jpg"
+            },
+            {
+                name: "东京大学医学部附属医院",
+                description: "位于东京文京区，是日本顶尖大型综合医疗机构之一，以其卓越的医疗技术和临床研究著称。该院的癌症专科拥有丰富的诊疗经验和先进的治疗技术与设备，治疗范围涵盖了包括肺癌、乳腺癌、结直肠癌等常见癌症及罕见癌症。",
+                category: "难病治疗",
+                image: "image/东京大学医学部附属医院.jpg"
+            },
+            {
+                name: "圣路加国际医院",
+                description: "位于东京中央区，是日本医疗史上第一所现代化医院（1902 年），也是日本著名私立医院,日本皇族、经济界、文艺界人士大多在这里就医。",
+                category: "难病治疗",
+                image: "image/圣路加国际医院.jpg"
+            },
+            {
+                name: "医疗法人社团MOTIF",
+                description: "坐落于东京银座地区，交通便利。院内设有细胞培养加工设施，最大程度保证了干细胞治疗的活性与安全性。",
+                category: "再生医疗",
+                image: "image/医疗法人社团MOTIF.jpeg",
+                wechatUrl: "https://mp.weixin.qq.com/s/lkatdcvjh9ppoM-TbxyHrQ"
+            },
+            {
+                name: "TOKYO RELIFE CLINIC",
+                description: "在抗衰老和健康护理领域，与全球顶级研究机构合作。通过将学术界最前沿的研究和技术快速应用于临床，形成了一个'三位一体'的再生医学集团，旨在实现'世界最高'的目标。",
+                category: "再生医疗",
+                image: "image/TOKYO RELIFE CLINIC.jpeg"
+            },
+            {
+                name: "医疗法人京华会",
+                description: "从采取细胞到培养细胞，每一步精雕细琢，本着对患者身体负担最小，不需住院治疗的原则，完美结合科学，艺术和匠人精神。",
+                category: "再生医疗",
+                image: "image/医疗法人京华会.jpeg"
+            },
+            {
+                name: "NATURAL HARMONY CLINIC",
+                description: "是一所通过再生医学来实现美丽和健康的综合美容抗衰诊所。该诊所一直在研究再生医学，即安全和自然的开展医学治疗，为希望 '以更健康和更美丽的自己为目标 '的男女人士服务。",
+                category: "再生医疗",
+                image: "image/NATURAL HARMONY CLINIC.jpeg"
+            },
+            {
+                name: "自由之丘医院",
+                description: "形成外科/美容外科/美容皮肤科专业医院。位于东京自由之丘，提供全面的美容整形服务，包括面部整形、身体塑形、美容皮肤科治疗等。拥有先进的医疗设备和经验丰富的医生团队。",
+                category: "抗衰美容",
+                image: "image/自由之丘医院.jpg",
+                pdfFile: "file/自由之丘医院.pdf"
+            },
+            {
+                name: "NATURAL HARMONY CLINIC",
+                description: "再生美容专业诊所，专注于纤维芽细胞培养与注射技术。通过再生医学实现美丽和健康，提供安全自然的美容抗衰治疗，为追求更健康美丽的人士提供专业服务。",
+                category: "抗衰美容",
+                image: "image/NATURAL HARMONY CLINC.jpg",
+                pdfFile: "file/NATURAL HARMONY CLINC.pdf"
+            },
+            {
+                name: "Takami Clinic",
+                description: "皮肤美容专科诊所，专注于提供高品质的皮肤美容医疗服务。采用最新的美容技术和设备，为患者提供个性化的皮肤护理和抗衰老治疗方案。",
+                category: "抗衰美容",
+                image: "image/Takami Clinic.jpg",
+                pdfFile: "file/Takami Clinic.pdf"
+            },
+            {
+                name: "IS dental 齿科医院",
+                description: "齿科治疗、齿科美容、儿童齿科专业医院。提供全面的齿科医疗服务，包括齿科美容、儿童齿科治疗等，致力于为患者提供高品质的齿科健康服务。",
+                category: "抗衰美容",
+                image: "image/IS dental 齿科医院.jpg",
+                pdfFile: "file/IS dental 齿科医院.pdf"
+            },
+            {
+                name: "东京美容外科医院",
+                description: "美容外科、美容/审美齿科专业医院。日本领先的美容外科医疗机构之一，拥有资深的整形外科医生团队，提供专业的面部整形、身体塑形、美容齿科等综合美容服务。",
+                category: "抗衰美容",
+                image: "image/东京美容外科医院.jpg",
+                pdfFile: "file/东京美容外科医院.pdf"
+            }
+        ];
+
+        // 初始化页面
+        document.addEventListener('DOMContentLoaded', function() {
+            // 按类别分组医疗机构
+            const checkupInstitutions = medicalInstitutions.filter(inst => inst.category === "精密体检");
+            const treatmentInstitutions = medicalInstitutions.filter(inst => inst.category === "难病治疗");
+            const regenerationInstitutions = medicalInstitutions.filter(inst => inst.category === "再生医疗");
+            const beautyInstitutions = medicalInstitutions.filter(inst => inst.category === "抗衰美容");
+            
+            // 书页点击事件
+            const bookPages = document.querySelectorAll('.book-page');
+            const hospitalDetailsSection = document.getElementById('hospitalDetails');
+            
+            bookPages.forEach(page => {
+                page.addEventListener('click', function() {
+                    const category = this.getAttribute('data-category');
+                    showHospitalDetails(category);
+                });
+            });
+            
+            function showHospitalDetails(category) {
+                // 隐藏主要内容
+                document.querySelector('.content-section').style.display = 'none';
+                
+                // 显示详情区域
+                hospitalDetailsSection.classList.remove('hidden');
+                hospitalDetailsSection.style.display = 'block';
+                
+                // 根据类别显示对应的医院
+                let institutions = [];
+                let title = '';
+                
+                switch(category) {
+                    case '精密体检':
+                        institutions = checkupInstitutions;
+                        title = '精密体检医院';
+                        break;
+                    case '难病治疗':
+                        institutions = treatmentInstitutions;
+                        title = '难病治疗医院';
+                        break;
+                    case '再生医疗':
+                        institutions = regenerationInstitutions;
+                        title = '再生医疗医院';
+                        break;
+                    case '抗衰美容':
+                        institutions = beautyInstitutions;
+                        title = '抗衰美容医院';
+                        break;
+                }
+                
+                // 生成详情页面内容
+                hospitalDetailsSection.innerHTML = `
+                    <a href="#" class="back-button" onclick="goBack()">
+                        <i class="fas fa-arrow-left"></i>
+                        返回医院分类
+                    </a>
+                    <h2 class="details-title">${title}</h2>
+                    <div class="carousel-hint">
+                        <i class="fas fa-mouse"></i>
+                        鼠标滚轮可以左右滚动查看更多医院
+                    </div>
+                    <div class="hospital-section">
+                        <button class="hospital-navigation prev" onclick="scrollHospitals('left')">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                    <div class="carousel-container">
+                        <div class="carousel-track" id="detailsCarousel">
+                            <!-- 医院卡片将通过JavaScript动态生成 -->
+                        </div>
+                        </div>
+                        <button class="hospital-navigation next" onclick="scrollHospitals('right')">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                `;
+                
+                // 初始化详情页面的轮播
+                initCarousel('detailsCarousel', institutions);
+                
+                // 滚动到详情区域
+                hospitalDetailsSection.scrollIntoView({ behavior: 'smooth' });
+            }
+            
+            // 返回按钮功能
+            window.goBack = function() {
+                hospitalDetailsSection.classList.add('hidden');
+                hospitalDetailsSection.style.display = 'none';
+                document.querySelector('.content-section').style.display = 'block';
+                document.querySelector('.content-section').scrollIntoView({ behavior: 'smooth' });
+            };
+            
+            // 医院卡片滚动功能
+            let currentTranslateX = 0;
+            window.scrollHospitals = function(direction) {
+                const carousel = document.getElementById('detailsCarousel');
+                if (!carousel) return;
+                
+                const cardWidth = 280 + 24; // 卡片宽度 + gap
+                const maxTranslate = -(carousel.children.length - 3) * cardWidth; // 假设显示3张卡片
+                
+                if (direction === 'left') {
+                    currentTranslateX = Math.min(0, currentTranslateX + cardWidth);
+                } else {
+                    currentTranslateX = Math.max(maxTranslate, currentTranslateX - cardWidth);
+                }
+                
+                carousel.style.transform = `translateX(${currentTranslateX}px)`;
+            };
+            
+            function initCarousel(carouselId, institutions) {
+                const carouselTrack = document.getElementById(carouselId);
+                if (!carouselTrack || institutions.length === 0) return;
+                
+                // 生成医疗机构卡片（创建三套卡片实现真正的无缝循环）
+                // 第一套：原始卡片
+                institutions.forEach(institution => {
+                    createCard(institution, carouselTrack);
+                });
+                
+                // 第二套：克隆卡片（用于无缝循环）
+                institutions.forEach(institution => {
+                    createCard(institution, carouselTrack);
+                });
+                
+                // 第三套：再次克隆（确保有足够的卡片进行循环）
+                institutions.forEach(institution => {
+                    createCard(institution, carouselTrack);
+                });
+                
+                function createCard(institution, track) {
+                    const card = document.createElement('div');
+                    card.className = 'carousel-card';
+                    
+                    // 根据类别添加对应的CSS类
+                    let categoryClass = '';
+                    if (institution.category === "精密体检") {
+                        categoryClass = 'category-checkup';
+                    } else if (institution.category === "难病治疗") {
+                        categoryClass = 'category-treatment';
+                    } else if (institution.category === "再生医疗") {
+                        categoryClass = 'category-regeneration';
+                    } else if (institution.category === "抗衰美容") {
+                        categoryClass = 'category-beauty';
+                    }
+                    
+                    card.classList.add(categoryClass);
+                    
+                    // 为有PDF文件或微信公众号链接的医院添加点击事件
+                    if (institution.pdfFile) {
+                        card.style.cursor = 'pointer';
+                        card.addEventListener('click', () => {
+                            openPdfModal(institution);
+                        });
+                    } else if (institution.wechatUrl) {
+                        card.style.cursor = 'pointer';
+                        card.addEventListener('click', () => {
+                            window.open(institution.wechatUrl, '_blank');
+                        });
+                    }
+                    
+                    // 处理图片显示
+                    let imageStyle = '';
+                    if (institution.image && institution.image.trim() !== '') {
+                        imageStyle = `background-image: url('${institution.image}')`;
+                    } else {
+                        // 为没有图片的医院添加默认背景
+                        imageStyle = 'background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); display: flex; align-items: center; justify-content: center; color: #6c757d; font-size: 1.1rem; font-weight: 500;';
+                    }
+                    
+                    if (institution.image && institution.image.trim() !== '') {
+                        card.innerHTML = `
+                            <div class="card-image">
+                                <img src="${institution.image}" alt="${institution.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                                <div style="display: none; width: 100%; height: 100%; background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); align-items: center; justify-content: center; color: #6c757d; font-size: 1.1rem; font-weight: 500;">暂无图片</div>
+                            </div>
+                            <div class="card-content">
+                                <h3 class="card-title">${institution.name}</h3>
+                                <p class="card-description">${institution.description}</p>
+                                <span class="card-category">${institution.category}</span>
+                            </div>
+                        `;
+                    } else {
+                        card.innerHTML = `
+                            <div class="card-image" style="background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%); display: flex; align-items: center; justify-content: center; color: #6c757d; font-size: 1.1rem; font-weight: 500;">暂无图片</div>
+                            <div class="card-content">
+                                <h3 class="card-title">${institution.name}</h3>
+                                <p class="card-description">${institution.description}</p>
+                                <span class="card-category">${institution.category}</span>
+                            </div>
+                        `;
+                    }
+                    track.appendChild(card);
+                }
+                
+                // 轮播状态
+                let currentIndex = institutions.length; // 从第二套卡片开始（第一套的克隆）
+                let cardWidth = 0;
+                const totalCards = institutions.length * 3; // 三套卡片
+                let autoPlayInterval;
+                let isTransitioning = false;
+                
+                // 更新轮播位置
+                function updateCarousel() {
+                    carouselTrack.style.transform = `translate3d(-${currentIndex * cardWidth}px, 0, 0)`;
+                }
+                
+                // 重置到第一套卡片（无动画）
+                function resetToFirstSet() {
+                    carouselTrack.style.transition = 'none';
+                    currentIndex = institutions.length;
+                    updateCarousel();
+                    
+                    // 下一帧恢复动画效果
+                    setTimeout(() => {
+                        carouselTrack.style.transition = 'transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+                    }, 20);
+                }
+                
+                // 重置到第二套卡片（无动画）
+                function resetToSecondSet() {
+                    carouselTrack.style.transition = 'none';
+                    currentIndex = institutions.length * 2;
+                    updateCarousel();
+                    
+                    // 下一帧恢复动画效果
+                    setTimeout(() => {
+                        carouselTrack.style.transition = 'transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
+                    }, 20);
+                }
+                
+                // 下一张幻灯片
+                function nextSlide() {
+                    if (isTransitioning) return;
+                    isTransitioning = true;
+                    
+                    currentIndex++;
+                    updateCarousel();
+                    
+                    // 当滚动到第三套卡片的末尾时，无缝重置到第一套
+                    if (currentIndex >= institutions.length * 2) {
+                        setTimeout(() => {
+                            resetToFirstSet();
+                            isTransitioning = false;
+                        }, 300);
+                    } else {
+                        setTimeout(() => {
+                            isTransitioning = false;
+                        }, 300);
+                    }
+                }
+                
+                // 上一张幻灯片
+                function prevSlide() {
+                    if (isTransitioning) return;
+                    isTransitioning = true;
+                    
+                    currentIndex--;
+                    updateCarousel();
+                    
+                    // 当滚动到第一套卡片的开头时，无缝重置到第二套
+                    if (currentIndex < institutions.length) {
+                        setTimeout(() => {
+                            resetToSecondSet();
+                            isTransitioning = false;
+                        }, 300);
+                    } else {
+                        setTimeout(() => {
+                            isTransitioning = false;
+                        }, 300);
+                    }
+                }
+                
+                // 鼠标滚轮事件（优化灵敏度）
+                let wheelTimeout;
+                let lastWheelTime = 0;
+                
+                // 绑定到轮播容器而不是单个卡片
+                const carouselContainer = carouselTrack.parentElement;
+                carouselContainer.addEventListener('wheel', function(e) {
+                    e.preventDefault();
+                    
+                    const now = Date.now();
+                    
+                    // 如果距离上次滚轮事件太近，直接忽略
+                    if (now - lastWheelTime < 50) {
+                        return;
+                    }
+                    
+                    // 清除之前的定时器
+                    if (wheelTimeout) {
+                        clearTimeout(wheelTimeout);
+                    }
+                    
+                    // 立即响应滚轮事件
+                    if (e.deltaY > 0) {
+                        // 向下滚动 - 向右
+                        nextSlide();
+                    } else {
+                        // 向上滚动 - 向左
+                        prevSlide();
+                    }
+                    
+                    lastWheelTime = now;
+                    
+                    // 设置短暂防抖，防止过于频繁的触发
+                    wheelTimeout = setTimeout(() => {
+                        // 防抖结束，可以接受下一次滚轮事件
+                    }, 300);
+                });
+                
+                // 自动播放
+                function startAutoPlay() {
+                    if (autoPlayInterval) {
+                        clearInterval(autoPlayInterval);
+                    }
+                    autoPlayInterval = setInterval(() => {
+                        if (!isTransitioning) {
+                            nextSlide();
+                        }
+                    }, 3000);
+                }
+                
+                function stopAutoPlay() {
+                    if (autoPlayInterval) {
+                        clearInterval(autoPlayInterval);
+                        autoPlayInterval = null;
+                    }
+                }
+                
+                // 悬停时暂停自动播放
+                carouselContainer.addEventListener('mouseenter', stopAutoPlay);
+                carouselContainer.addEventListener('mouseleave', startAutoPlay);
+                
+                // 响应窗口大小变化
+                function handleResize() {
+                    // 重新计算卡片宽度
+                    const cardElement = carouselTrack.querySelector('.carousel-card');
+                    if (cardElement) {
+                        const style = window.getComputedStyle(cardElement);
+                        const margin = parseFloat(style.marginLeft) + parseFloat(style.marginRight);
+                        cardWidth = cardElement.offsetWidth + margin;
+                        updateCarousel();
+                    }
+                }
+                
+                // 初始计算卡片宽度
+                handleResize();
+                
+                // 监听窗口大小变化
+                window.addEventListener('resize', handleResize);
+                
+                // 初始化位置（确保从第二套卡片开始）
+                setTimeout(() => {
+                    updateCarousel();
+                    startAutoPlay();
+                }, 100);
+            }
+        });
+
+        // 导航栏实时跟随页面滚动功能
+        document.addEventListener('DOMContentLoaded', function() {
+            const nav = document.querySelector('nav');
+            if (!nav) return;
+            
+            // 使用节流函数优化性能
+            let ticking = false;
+            
+            function updateNavPosition() {
+                const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+                nav.style.transform = `translateY(${scrollTop}px)`;
+                ticking = false;
+            }
+            
+            // 监听页面滚动 - 实时跟随
+            window.addEventListener('scroll', function() {
+                if (!ticking) {
+                    requestAnimationFrame(updateNavPosition);
+                    ticking = true;
+                }
+            });
+            
+            // 页面加载时初始化
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            nav.style.transform = `translateY(${scrollTop}px)`;
+        });
+        
+        // 统一页面切换特效系统
+        class PageTransition {
+            constructor() {
+                this.transition = document.querySelector('.page-transition');
+                this.body = document.body;
+                this.isTransitioning = false;
+                this.init();
+            }
+            
+            init() {
+                // 页面加载完成
+                window.addEventListener('load', () => {
+                    this.pageLoaded();
+                });
+                
+                // 拦截所有页面跳转
+                this.interceptNavigation();
+            }
+            
+            pageLoaded() {
+                // 页面加载动画
+                requestAnimationFrame(() => {
+                    this.body.classList.remove('page-loading');
+                    this.body.classList.add('page-loaded');
+                    
+                    // 隐藏过渡层
+                    setTimeout(() => {
+                        this.transition.classList.remove('active');
+                        this.transition.classList.add('exit');
+                    }, 100);
+                });
+            }
+            
+            interceptNavigation() {
+                // 拦截所有链接点击
+                document.addEventListener('click', (e) => {
+                    const link = e.target.closest('a[href$=".html"]');
+                    if (link && !link.target && !e.ctrlKey && !e.metaKey) {
+                        e.preventDefault();
+                        this.navigateTo(link.href);
+                    }
+                });
+            }
+            
+            navigateTo(url) {
+                if (this.isTransitioning) return;
+                this.isTransitioning = true;
+                
+                // 显示过渡层
+                this.transition.classList.remove('exit');
+                this.transition.classList.add('enter');
+                
+                // 页面内容淡出
+                const pageContent = document.querySelector('.page-content') || this.body;
+                pageContent.classList.add('fade-out');
+                
+                // 延迟跳转
+                setTimeout(() => {
+                    window.location.href = url;
+                }, 200);
+            }
+        }
+        
+        // PDF模态框功能
+        function openPdfModal(institution) {
+            const modal = document.getElementById('pdfModal');
+            const title = document.getElementById('pdfModalTitle');
+            const iframe = document.getElementById('pdfIframe');
+            const loading = document.getElementById('pdfLoading');
+            
+            // 设置标题
+            title.textContent = `${institution.name} - 详细资料`;
+            
+            // 滚动到页面顶部，确保模态框居中显示
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+            
+            // 延迟显示模态框，确保滚动完成
+            setTimeout(() => {
+                // 显示模态框
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+                
+                // 显示加载动画
+                loading.style.display = 'block';
+                iframe.style.display = 'none';
+                
+                // 设置PDF文件路径
+                const pdfUrl = institution.pdfFile + '#toolbar=1&navpanes=1&scrollbar=1';
+                iframe.src = pdfUrl;
+                
+                // 监听iframe加载完成
+                iframe.onload = function() {
+                    setTimeout(() => {
+                        loading.style.display = 'none';
+                        iframe.style.display = 'block';
+                    }, 1000); // 延迟1秒显示，确保PDF加载完成
+                };
+            }, 300); // 等待滚动动画完成
+        }
+        
+        function closePdfModal() {
+            const modal = document.getElementById('pdfModal');
+            const iframe = document.getElementById('pdfIframe');
+            
+            modal.classList.remove('active');
+            document.body.style.overflow = 'auto';
+            
+            // 清空iframe源，释放内存
+            iframe.src = '';
+        }
+        
+        // 绑定关闭按钮事件
+        document.getElementById('pdfModalClose').addEventListener('click', closePdfModal);
+        
+        // 点击模态框背景关闭
+        document.getElementById('pdfModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closePdfModal();
+            }
+        });
+        
+        // ESC键关闭模态框
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                const modal = document.getElementById('pdfModal');
+                if (modal.classList.contains('active')) {
+                    closePdfModal();
+                }
+            }
+        });
+        
+        // 滚动动画系统
+        class ScrollAnimation {
+            constructor() {
+                this.animatedElements = document.querySelectorAll('.animate-on-scroll');
+                this.init();
+            }
+            
+            init() {
+                // 创建Intersection Observer
+                this.observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            // 元素进入视口时添加动画
+                            entry.target.classList.add('animate-in');
+                            entry.target.classList.remove('animate-out');
+                        } else {
+                            // 元素离开视口时添加淡出动画
+                            entry.target.classList.add('animate-out');
+                            entry.target.classList.remove('animate-in');
+                        }
+                    });
+                }, {
+                    threshold: 0.1, // 当元素10%可见时触发
+                    rootMargin: '0px 0px -50px 0px' // 提前50px触发动画
+                });
+                
+                // 观察所有需要动画的元素
+                this.animatedElements.forEach(element => {
+                    this.observer.observe(element);
+                });
+            }
+        }
+        
+        // 初始化滚动动画系统
+        new ScrollAnimation();
+        
+        // 初始化页面切换系统
+        new PageTransition();
+        
+        // 微信二维码弹窗功能
+        function showQRCode(event) {
+            event.preventDefault();
+            document.getElementById('qrModal').style.display = 'block';
+            // 滚动到页面最上方
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+        
+        function closeQRCode() {
+            document.getElementById('qrModal').style.display = 'none';
+        }
+        
+        // 点击ESC键关闭弹窗
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeQRCode();
+            }
+        });
+    </script>
+    
+    <!-- 微信二维码弹窗 -->
+    <div id="qrModal" class="qr-modal" onclick="closeQRCode()">
+        <div class="qr-modal-content" onclick="event.stopPropagation()">
+            <span class="qr-close" onclick="closeQRCode()">&times;</span>
+            <h3>关注我们的微信公众号</h3>
+            <img src="image/公众号二维码.png" alt="微信公众号二维码" class="qr-image">
+            <p>扫描二维码关注我们</p>
+        </div>
+    </div>
+    
+</body>
+</html>

@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>再生医疗·免疫治疗 - 国际医疗健康促进中心</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        /* 全局性能优化 */
+        * {
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            -webkit-transform: translateZ(0);
+            transform: translateZ(0);
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            position: relative;
+            min-height: 100vh;
+            background: #f8f9fa;
+        }
+        
+        /* 页面头部 - 全屏背景展示 */
+        .page-header {
+            background: transparent;
+            color: white;
+            padding: 0;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('image/tj3.png') center center / cover no-repeat;
+            z-index: -1;
+        }
+        
+        .page-header::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.4);
+            z-index: -1;
+        }
+        
+        .page-header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 900;
+            text-shadow: 
+                0 2px 4px rgba(0, 0, 0, 0.6),
+                0 4px 8px rgba(0, 0, 0, 0.4),
+                0 0 20px rgba(255, 255, 255, 0.3);
+            letter-spacing: 2px;
+            color: #ffffff;
+        }
+        
+        .page-header p {
+            font-size: 1.6rem;
+            color: #ffffff;
+            text-shadow: 
+                0 1px 3px rgba(0, 0, 0, 0.5),
+                0 2px 6px rgba(0, 0, 0, 0.3),
+                0 0 15px rgba(255, 255, 255, 0.2);
+            font-weight: 600;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+        }
+        
+        /* 内容区域 */
+        .content-section {
+            padding: 5rem 80px 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(15px);
+            border-radius: 20px;
+            position: relative;
+            z-index: 10;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+            margin-top: -50px;
+        }
+        
+        /* 从原services.html复制的完整样式 */
+        .service-category {
+            margin-bottom: 6rem;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        .category-header {
+            background: linear-gradient(135deg, #1e4a8b, #2d5aa0);
+            color: white;
+            padding: 2rem;
+            font-size: 1.8rem;
+            font-weight: bold;
+            position: relative;
+        }
+        
+        .category-header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: #ffd700;
+        }
+        
+        .category-content {
+            padding: 3rem 2rem;
+        }
+        
+        /* 再生医疗·免疫治疗样式 */
+        .stem-cell-development, .mesenchymal-therapy, .stem-cell-characteristics, .stem-cell-indications, .immune-cell-therapy {
+            margin-bottom: 6rem;
+        }
+
+        /* 新增区域分割样式 */
+        .stem-cell-section, .immune-cell-section {
+            margin-bottom: 8rem;
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9) 0%, rgba(248, 250, 252, 0.8) 100%);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .stem-cell-section {
+            border-left: 5px solid #9c27b0;
+        }
+
+        .immune-cell-section {
+            border-left: 5px solid #4caf50;
+        }
+
+        .section-title {
+            color: #ffffff;
+            font-size: 3rem;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 4rem;
+            position: relative;
+            padding: 2rem 0;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #1e4a8b 0%, #2d5aa0 50%, #1e4a8b 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% 200%;
+            animation: gradientShift 3s ease-in-out infinite;
+        }
+
+        @keyframes gradientShift {
+            0%, 100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        .section-title::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 6px;
+            background: linear-gradient(90deg, #9c27b0 0%, #4caf50 100%);
+            border-radius: 3px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 6px;
+            background: linear-gradient(90deg, #4caf50 0%, #9c27b0 100%);
+            border-radius: 3px;
+        }
+
+        .stem-cell-section .section-title {
+            background: linear-gradient(135deg, #9c27b0 0%, #7b1fa2 50%, #9c27b0 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .immune-cell-section .section-title {
+            background: linear-gradient(135deg, #4caf50 0%, #388e3c 50%, #4caf50 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stem-cell-section .section-title::before,
+        .stem-cell-section .section-title::after {
+            background: linear-gradient(90deg, #9c27b0 0%, #7b1fa2 100%);
+        }
+
+        .immune-cell-section .section-title::before,
+        .immune-cell-section .section-title::after {
+            background: linear-gradient(90deg, #4caf50 0%, #388e3c 100%);
+        }
+
+        .stem-cell-development h3, .mesenchymal-therapy h3, .stem-cell-characteristics h3, .stem-cell-indications h3, .immune-cell-therapy h3 {
+            color: #1e4a8b;
+            font-size: 1.6rem;
+            margin-bottom: 2.5rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .stem-cell-development h3::after, .mesenchymal-therapy h3::after, .stem-cell-characteristics h3::after, .stem-cell-indications h3::after, .immune-cell-therapy h3::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(135deg, #1e4a8b 0%, #2d5aa0 100%);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .development-content, .therapy-content, .characteristics-content, .indications-content, .immune-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 3rem;
+            align-items: start;
+            margin-top: 2rem;
+        }
+
+        .development-text p, .therapy-text p, .immune-text p {
+            font-size: 1.3rem;
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 1.5rem;
+        }
+
+        .therapy-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        /* 新增样式 - 大图片布局 */
+        .development-content-large {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            margin-top: 2rem;
+        }
+
+        .development-image-large {
+            text-align: center;
+        }
+
+        .main-therapy-image {
+            max-width: 100%;
+            height: auto;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+        }
+
+        .main-therapy-image:hover {
+            transform: scale(1.02);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.2);
+        }
+
+        /* 干细胞特性背景布局 */
+        .characteristics-content-background {
+            position: relative;
+            margin-top: 2rem;
+            border-radius: 20px;
+            overflow: hidden;
+            min-height: 400px;
+        }
+
+        .characteristics-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .characteristics-bg-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.3;
+        }
+
+        .characteristics-overlay {
+            position: relative;
+            z-index: 2;
+            padding: 3rem 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(248,249,250,0.9) 100%);
+            backdrop-filter: blur(10px);
+        }
+
+        .characteristic-item-overlay {
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+            background: rgba(255,255,255,0.8);
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            border: 2px solid rgba(30, 74, 139, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .characteristic-item-overlay:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            border-color: #1e4a8b;
+            background: rgba(255,255,255,0.95);
+        }
+
+        .characteristic-number {
+            background: linear-gradient(135deg, #1e4a8b 0%, #2d5aa0 100%);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            flex-shrink: 0;
+            box-shadow: 0 4px 12px rgba(30, 74, 139, 0.3);
+        }
+
+        .characteristic-content h4 {
+            color: #1e4a8b;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+        }
+
+        .characteristic-content p {
+            color: #666;
+            font-size: 1.2rem;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        /* 中心放射式布局 - 全新设计 */
+        .indications-radial-layout {
+            position: relative;
+            margin-top: 3rem;
+            min-height: 600px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 4rem;
+            overflow: visible;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e9ecef;
+        }
+
+        .indications-center {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 10;
+            text-align: center;
+        }
+
+        .indications-center-image {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 10px 30px rgba(30, 74, 139, 0.2);
+            border: 4px solid #1e4a8b;
+            transition: all 0.3s ease;
+        }
+
+        .indications-center-image:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 40px rgba(30, 74, 139, 0.3);
+        }
+
+        .indications-radial {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            z-index: 5;
+        }
+
+        .indication-item-radial {
+            position: absolute;
+            background: #ffffff;
+            padding: 1.2rem 1.8rem;
+            border-radius: 12px;
+            text-align: center;
+            border: 2px solid #1e4a8b;
+            font-weight: 600;
+            color: #1e4a8b;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(30, 74, 139, 0.1);
+            font-size: 1rem;
+            line-height: 1.4;
+            word-break: keep-all;
+            min-width: 140px;
+            max-width: 160px;
+            z-index: 6;
+        }
+
+        .indication-item-radial:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(30, 74, 139, 0.2);
+            background: #1e4a8b;
+            color: white;
+            z-index: 10;
+        }
+
+        /* 放射式定位 - 完美圆形分布 */
+        .item-1 { top: 0%; left: 50%; transform: translateX(-50%); }
+        .item-2 { top: 15%; right: 10%; }
+        .item-3 { top: 35%; right: 0%; }
+        .item-4 { bottom: 35%; right: 10%; }
+        .item-5 { bottom: 15%; right: 20%; }
+        .item-6 { bottom: 0%; left: 50%; transform: translateX(-50%); }
+        .item-7 { bottom: 15%; left: 20%; }
+        .item-8 { bottom: 35%; left: 10%; }
+        .item-9 { top: 35%; left: 0%; }
+
+        .immune-types {
+            margin-top: 2rem;
+            padding: 2rem;
+            background: linear-gradient(135deg, #f8f9fa 0%, #ffffff 100%);
+            border-radius: 15px;
+            border: 2px solid #e9ecef;
+        }
+
+        .immune-types h4 {
+            color: #1e4a8b;
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+        }
+
+        .immune-types ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .immune-types li {
+            background: linear-gradient(135deg, #e3f2fd 0%, #f0f8ff 100%);
+            padding: 1rem 1.5rem;
+            margin-bottom: 0.8rem;
+            border-radius: 8px;
+            border-left: 4px solid #1e4a8b;
+            color: #1e4a8b;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .immune-types li:hover {
+            background: linear-gradient(135deg, #1e4a8b 0%, #2d5aa0 100%);
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .immune-types li:last-child {
+            margin-bottom: 0;
+        }
+        
+        /* 返回按钮 */
+        .back-button {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1000;
+            background: rgba(30, 74, 139, 0.9);
+            color: white;
+            padding: 12px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        
+        .back-button:hover {
+            background: rgba(30, 74, 139, 1);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(30, 74, 139, 0.3);
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .page-header h1 {
+                font-size: 2.5rem;
+            }
+            
+            .page-header p {
+                font-size: 1.2rem;
+            }
+            
+            .content-section {
+                padding: 2rem 1rem;
+                margin-top: -30px;
+            }
+            
+            .development-content, .therapy-content, .characteristics-content, .indications-content, .immune-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .development-content-large {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            
+            .characteristics-content-background {
+                min-height: 300px;
+            }
+            
+            .characteristics-overlay {
+                padding: 2rem 1rem;
+            }
+            
+            .indications-radial-layout {
+                min-height: 500px;
+                padding: 3rem 1.5rem;
+            }
+            
+            .indications-center-image {
+                width: 160px;
+                height: 160px;
+            }
+            
+            .indication-item-radial {
+                font-size: 0.9rem;
+                padding: 1rem 1.4rem;
+                min-width: 120px;
+                max-width: 140px;
+            }
+            
+            /* 移动端放射式布局调整 - 完美圆形分布 */
+            .item-1 { top: 0%; left: 50%; transform: translateX(-50%); }
+            .item-2 { top: 12%; right: 8%; }
+            .item-3 { top: 30%; right: 0%; }
+            .item-4 { bottom: 30%; right: 8%; }
+            .item-5 { bottom: 12%; right: 16%; }
+            .item-6 { bottom: 0%; left: 50%; transform: translateX(-50%); }
+            .item-7 { bottom: 12%; left: 16%; }
+            .item-8 { bottom: 30%; left: 8%; }
+            .item-9 { top: 30%; left: 0%; }
+        }
+
+        /* Footer样式 */
+        footer {
+            background: #2c3e50;
+            color: white;
+            padding: 4rem 2rem 1rem;
+            margin-top: 4rem;
+        }
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        .footer-main {
+            display: flex;
+            gap: 3rem;
+            margin-bottom: 3rem;
+            align-items: flex-start;
+        }
+        
+        .footer-left {
+            flex: 2;
+            display: grid;
+            grid-template-columns: repeat(5, minmax(160px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .footer-right {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-end;
+            position: relative;
+        }
+        
+        .footer-right::before {
+            content: '';
+            position: absolute;
+            left: -1.5rem;
+            top: 0;
+            bottom: 0;
+            width: 1px;
+            background: rgba(255, 255, 255, 0.3);
+        }
+        .footer-section h3 {
+            color: #ffd700;
+            font-size: 1.1rem;
+            margin-bottom: 1.2rem;
+            font-weight: 700;
+            border-bottom: 2px solid rgba(255, 215, 0, 0.3);
+            padding-bottom: 0.4rem;
+            white-space: nowrap;
+        }
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+        }
+        .footer-section li {
+            margin-bottom: 0.6rem;
+        }
+        .footer-section a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            display: inline-block;
+            padding: 0.2rem 0;
+            white-space: nowrap;
+        }
+        .footer-section a:hover {
+            color: #ffd700;
+            transform: translateX(5px);
+            text-shadow: 0 0 8px rgba(255, 215, 0, 0.5);
+        }
+        .footer-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 3rem;
+            padding: 2rem 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .company-info h3 {
+            color: #ffd700;
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+            font-weight: 700;
+        }
+        .company-info p {
+            margin: 0.4rem 0;
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.5;
+            font-size: 0.9rem;
+        }
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        .social-link {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            font-size: 1.3rem;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .social-link:hover {
+            transform: translateY(-3px) scale(1.1);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+        .social-link.wechat:hover {
+            background: #1aad19;
+            color: white;
+        }
+        .social-link.instagram:hover {
+            background: #E4405F;
+            color: white;
+        }
+        
+        .social-link.youtube:hover {
+            background: #FF0000;
+            color: white;
+        }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.2);
+        }
+        .footer-bottom p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+        }
+        @media (max-width: 768px) {
+            .footer-main {
+                flex-direction: column;
+                gap: 2rem;
+            }
+            
+            .footer-left {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.5rem;
+            }
+            
+            .footer-right {
+                align-items: center;
+                text-align: center;
+            }
+            
+            .footer-right::before {
+                display: none;
+            }
+            .social-links {
+                justify-content: center;
+            }
+        }
+        @media (max-width: 480px) {
+            .footer-left {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+            footer {
+                padding: 3rem 1rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 返回按钮 -->
+    <a href="services.html" class="back-button">
+        <i class="fas fa-arrow-left"></i> 返回业务内容
+    </a>
+    
+    <!-- 页面头部 -->
+    <div class="page-header">
+        <h1>再生医疗·免疫治疗</h1>
+        <p>前沿医疗技术，开启健康新纪元</p>
+    </div>
+    
+    <!-- 再生医疗·免疫治疗 -->
+    <section id="regenerative-medicine" class="service-category reveal">
+        <div class="content-section">
+            <div class="category-header">
+                🧬 再生医疗·免疫治疗
+            </div>
+            <div class="category-content">
+                <!-- 干细胞治疗区域 -->
+                <div class="stem-cell-section">
+                    <h2 class="section-title">干细胞治疗</h2>
+                    
+                    <!-- 日本干细胞治疗的发展 -->
+                    <div class="stem-cell-development">
+                        <h3>日本干细胞治疗的发展</h3>
+                        <div class="development-content-large">
+                            <div class="development-image-large">
+                                <img src="image/gxb.png" alt="干细胞治疗发展" class="main-therapy-image">
+                            </div>
+                            <div class="development-text">
+                                <p>日本在干细胞技术的研发和应用上走在全球前列，尤其在间充质干细胞、诱导多能干细胞(IPS 细胞)等技术方面取得了许多创新性突破。这些技术为干细胞治疗在组织修复、器官再生和抗衰老等领域的应用奠定了基础。</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 自体来源间充质干细胞治疗 -->
+                    <div class="mesenchymal-therapy">
+                        <h3>自体来源间充质干细胞治疗</h3>
+                        <div class="therapy-content">
+                            <div class="therapy-text">
+                                <p>主要通过提取患者自身的间充质干细胞（通常来自脂肪、骨髓等组织），然后进行培养和扩增，再回输到患者体内以促进组织修复和再生。</p>
+                            </div>
+                            <div class="therapy-image">
+                                <img src="image/ztly.png" alt="自体来源间充质干细胞治疗" class="therapy-image">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 干细胞特性 -->
+                    <div class="stem-cell-characteristics">
+                        <h3>干细胞的显著特性</h3>
+                        <div class="characteristics-content-background">
+                            <div class="characteristics-background">
+                                <img src="image/gxbtx.png" alt="干细胞特性背景" class="characteristics-bg-image">
+                            </div>
+                            <div class="characteristics-overlay">
+                                <div class="characteristic-item-overlay">
+                                    <div class="characteristic-number">①</div>
+                                    <div class="characteristic-content">
+                                        <h4>自我复制能力</h4>
+                                        <p>即可以通过分裂生成更多的同类型干细胞。这一能力使得我们能在实验室中大量培养干细胞。</p>
+                                    </div>
+                                </div>
+                                <div class="characteristic-item-overlay">
+                                    <div class="characteristic-number">②</div>
+                                    <div class="characteristic-content">
+                                        <h4>分化能力</h4>
+                                        <p>能够转变成身体所需的其他类型细胞，如软骨细胞、皮肤细胞或神经细胞等。</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 干细胞适应症 -->
+                    <div class="stem-cell-indications">
+                        <h3>干细胞适应症</h3>
+                        <div class="indications-radial-layout">
+                            <div class="indications-center">
+                                <img src="image/gxbsyz.png" alt="干细胞适应症" class="indications-center-image">
+                            </div>
+                            <div class="indications-radial">
+                                <div class="indication-item-radial item-1">加龄衰老、免疫功能紊乱</div>
+                                <div class="indication-item-radial item-2">慢性疼痛、关节损伤与炎症</div>
+                                <div class="indication-item-radial item-3">Ⅱ型糖尿病</div>
+                                <div class="indication-item-radial item-4">更年期障碍</div>
+                                <div class="indication-item-radial item-5">牙周病</div>
+                                <div class="indication-item-radial item-6">动脉硬化、心肌梗塞</div>
+                                <div class="indication-item-radial item-7">肺损伤、肾损伤、肝损伤</div>
+                                <div class="indication-item-radial item-8">脑梗塞、阿尔兹海默症</div>
+                                <div class="indication-item-radial item-9">皮肤老化，皱纹松弛</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 免疫细胞治疗区域 -->
+                <div class="immune-cell-section">
+                    <h2 class="section-title">免疫细胞治疗</h2>
+                    
+                    <!-- 免疫细胞治疗 -->
+                    <div class="immune-cell-therapy">
+                        <div class="immune-content">
+                            <div class="immune-text">
+                                <p>免疫细胞治疗，是指从自身血液中采集出具有攻击癌细胞和病毒等异物的免疫细胞，在专业的CPC培养设施内增殖数量并提高活性后回输到体内，增加自身免疫能力，帮助抵御病毒入侵，预防及治疗恶性肿瘤的治疗方式。</p>
+                                <div class="immune-types">
+                                    <h4>主要的免疫细胞类型包括：</h4>
+                                    <ul>
+                                        <li>自然杀伤细胞（NK细胞）</li>
+                                        <li>细胞毒性T淋巴细胞（CTLs）</li>
+                                        <li>树突状细胞（WT-1）</li>
+                                        <li>等等…</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="immune-image">
+                                <img src="image/myxb.png" alt="免疫细胞治疗" class="therapy-image">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- 页脚 -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-main">
+                <div class="footer-left">
+                    <div class="footer-section">
+                        <h3>首页</h3>
+                        <ul>
+                            <li><a href="home.html">返回首页</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-section">
+                        <h3>关于我们</h3>
+                        <ul>
+                            <li><a href="about.html#company-intro">企业介绍</a></li>
+                            <li><a href="about.html#team">服务团队</a></li>
+                            <li><a href="about.html#treatment-advantages">赴日治疗优势</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-section">
+                        <h3>业务内容</h3>
+                        <ul>
+                            <li><a href="physical-exam.html">精密体检·癌症筛查</a></li>
+                            <li><a href="remote-consultation.html">难病治疗·远程问诊</a></li>
+                            <li><a href="regenerative-medicine.html">再生治疗·免疫治疗</a></li>
+                            <li><a href="beauty-anti-aging.html">美容整形·保健抗衰</a></li>
+                            <li><a href="international-business.html">国际化事务</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-section">
+                        <h3>医院介绍</h3>
+                        <ul>
+                            <li><a href="hospitals.html#checkup">精密体检医院</a></li>
+                            <li><a href="hospitals.html#treatment">难病治疗医院</a></li>
+                            <li><a href="hospitals.html#regeneration">再生医疗医院</a></li>
+                            <li><a href="hospitals.html#beauty">抗衰美容医院</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="footer-section">
+                        <h3>联系我们</h3>
+                        <ul>
+                            <li><a href="contact.html">联系方式</a></li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="footer-right">
+                    <div class="company-info">
+                        <h3>国际医疗健康促进中心</h3>
+                        <p>日本外务省认证医疗调度机构登录号：B-190</p>
+                        <p>地址：东京都丰岛区东池袋3-1-1 Sunshine60大厦45层</p>
+                        <p>邮箱：mhpc@i-mhpc.com</p>
+                        <p>电话：+81-3-4335-4208</p>
+                    </div>
+                    <div class="social-links">
+                        <a href="javascript:void(0)" class="social-link wechat" title="微信" onclick="showQRCode(event)">
+                            <i class="fab fa-weixin"></i>
+                        </a>
+                        <a href="https://www.instagram.com/mhpc5634?igsh=MWszandqYjB4NGZ3dQ%3D%3D&utm_source=qr" class="social-link instagram" title="Instagram" target="_blank">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="https://youtube.com/@mhpc_cn?si=i9bGFP2aTxZ-H5f_" class="social-link youtube" title="YouTube" target="_blank">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 国际医疗健康促进中心 版权所有</p>
+            </div>
+        </div>
+    </footer>
+    
+    <!-- 微信二维码弹窗 -->
+    <div id="qrModal" class="qr-modal" onclick="closeQRCode()">
+        <div class="qr-modal-content" onclick="event.stopPropagation()">
+            <span class="qr-close" onclick="closeQRCode()">&times;</span>
+            <h3>关注我们的微信公众号</h3>
+            <img src="image/公众号二维码.png" alt="微信公众号二维码" class="qr-image">
+            <p>扫描二维码关注我们</p>
+        </div>
+    </div>
+    
+    <script>
+        function showQRCode(event) {
+            event.preventDefault();
+            document.getElementById('qrModal').style.display = 'block';
+            // 滚动到页面最上方
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+        
+        function closeQRCode() {
+            document.getElementById('qrModal').style.display = 'none';
+        }
+        
+        // 点击ESC键关闭弹窗
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeQRCode();
+            }
+        });
+    </script>
+    
+    <style>
+        .qr-modal {
+            display: none;
+            position: fixed;
+            z-index: 99999;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+        
+        .qr-modal.show {
+            display: block !important;
+        }
+        
+        .qr-modal-content {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            max-width: 350px;
+            width: 85%;
+            max-height: 80vh;
+            overflow-y: auto;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            z-index: 100000;
+        }
+        
+        .qr-close {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            color: #999;
+            transition: color 0.3s ease;
+        }
+        
+        .qr-close:hover {
+            color: #333;
+        }
+        
+        .qr-modal-content h3 {
+            color: #1e4a8b;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+        
+        .qr-image {
+            max-width: 250px;
+            width: 100%;
+            height: auto;
+            margin: 1rem 0;
+            border-radius: 10px;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .qr-modal-content p {
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 1rem;
+        }
+    </style>
+</body>
+</html>
